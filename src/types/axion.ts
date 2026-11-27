@@ -1,4 +1,4 @@
-export type ScreenName = 'auth' | 'ide' | 'admin';
+export type ScreenName = 'auth' | 'ide' | 'admin' | 'profile';
 
 export type AuthViewState =
   | 'default'

@@ -19,6 +19,7 @@ interface IdeWorkspaceScreenProps {
   user: UserProfile;
   logoUrl: string;
   onOpenAdmin: () => void;
+  onOpenProfile: () => void;
   onSignOut: () => void;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
@@ -96,6 +97,7 @@ export const IdeWorkspaceScreen: React.FC<IdeWorkspaceScreenProps> = ({
   user,
   logoUrl,
   onOpenAdmin,
+  onOpenProfile,
   onSignOut,
   theme,
   onToggleTheme,
@@ -715,15 +717,15 @@ export const IdeWorkspaceScreen: React.FC<IdeWorkspaceScreenProps> = ({
             </button>
           </div>
 
-          {/* Profile Trigger -> Sign In Screen (per prompt.txt XPath) */}
+          {/* Profile Trigger -> Profile Page */}
           <div
             role="button"
             tabIndex={0}
-            onClick={onSignOut}
+            onClick={onOpenProfile}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') onSignOut();
+              if (e.key === 'Enter' || e.key === ' ') onOpenProfile();
             }}
-            title={`Signed in as ${user.name} — Click to switch account or sign out`}
+            title={`Signed in as ${user.name} — Open Profile`}
             className="relative flex items-center pl-1 cursor-pointer group"
           >
             <img
@@ -871,8 +873,8 @@ export const IdeWorkspaceScreen: React.FC<IdeWorkspaceScreenProps> = ({
         <div className="flex flex-col items-center gap-1 w-full">
           <button
             type="button"
-            title="Accounts"
-            onClick={onSignOut}
+            title="Profile & Accounts"
+            onClick={onOpenProfile}
             className="w-full h-11 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined text-[20px]">account_circle</span>

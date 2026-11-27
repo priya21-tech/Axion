@@ -7,19 +7,23 @@ import {
   DAG_AUDIT_DAYS,
   SYNC_EVENTS,
 } from '../data/adminData';
-import { AdminSection } from '../types/axion';
+import { AdminSection, UserProfile } from '../types/axion';
 import { NetworkIssueLoader } from './NetworkIssueLoader';
 import { ThemeSwitch } from './ThemeSwitch';
 
 interface AdminControlScreenProps {
+  user: UserProfile;
   onBackToIde: () => void;
+  onOpenProfile: () => void;
   onLogout: () => void;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
 }
 
 export const AdminControlScreen: React.FC<AdminControlScreenProps> = ({
+  user,
   onBackToIde,
+  onOpenProfile,
   onLogout,
   theme,
   onToggleTheme,
@@ -457,31 +461,32 @@ export const AdminControlScreen: React.FC<AdminControlScreenProps> = ({
 
             <div className="h-4 w-px bg-outline-variant" />
 
-            {/* Admin Profile with Dropdown Menu — matches prompt.txt XPath selectors */}
+            {/* Admin Profile with Dropdown Menu */}
             <div className="relative group">
               <div
                 role="button"
                 tabIndex={0}
-                onClick={onLogout}
+                onClick={onOpenProfile}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') onLogout();
+                  if (e.key === 'Enter' || e.key === ' ') onOpenProfile();
                 }}
+                title="Open Profile Page"
                 className="flex items-center gap-2 pl-1 pr-1.5 py-1 rounded hover:bg-surface-container-high transition-colors cursor-pointer"
               >
                 <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-on-primary text-xs">
-                  JV
+                  {user.initials}
                 </div>
                 <div className="flex flex-col text-left">
                   <div className="flex items-center gap-1">
                     <span className="text-xs font-semibold text-on-surface leading-tight">
-                      Julian Vance
+                      {user.name}
                     </span>
                     <span className="material-symbols-outlined text-[14px] text-outline group-hover:rotate-180 transition-transform">
                       expand_more
                     </span>
                   </div>
                   <span className="text-[10px] text-outline leading-tight">
-                    Principal Arch · Superadmin
+                    {user.role}
                   </span>
                 </div>
               </div>
@@ -489,11 +494,24 @@ export const AdminControlScreen: React.FC<AdminControlScreenProps> = ({
               {/* Hover Dropdown */}
               <div className="absolute right-0 top-full mt-1 w-56 bg-surface-container-low border border-outline-variant rounded-lg shadow-2xl py-1 hidden group-hover:block hover:block z-50">
                 <div className="px-3 py-2 border-b border-outline-variant">
-                  <p className="text-xs text-on-surface font-semibold">Julian Vance</p>
+                  <p className="text-xs text-on-surface font-semibold">{user.name}</p>
                   <p className="font-mono text-[11px] text-outline truncate">
-                    julian.vance@axion.internal
+                    {user.email}
                   </p>
                 </div>
+                <a
+                  href="#profile"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenProfile();
+                  }}
+                  className="flex items-center gap-2 px-3 py-2 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors text-xs"
+                >
+                  <span className="material-symbols-outlined text-[16px] text-primary">
+                    account_circle
+                  </span>
+                  <span>My Profile</span>
+                </a>
                 <a
                   href="#settings"
                   onClick={(e) => {

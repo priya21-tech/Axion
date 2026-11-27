@@ -35,6 +35,12 @@ const BANNER_CONFIG: Record<
     subtitle: 'All 4 inference routes healthy · Zero unrecoverable DAG deadlocks in 14d.',
     actionLabel: 'Open IDE',
   },
+  profile: {
+    icon: 'badge',
+    title: 'Developer Profile & Relay Credentials',
+    subtitle: 'Manage workspace identity, paired devices, and personal access tokens.',
+    actionLabel: 'Back to IDE',
+  },
 };
 
 export const FloatingBanner: React.FC<FloatingBannerProps> = ({

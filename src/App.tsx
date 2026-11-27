@@ -8,6 +8,7 @@ import { AdminControlScreen } from './components/AdminControlScreen';
 import { FloatingBanner } from './components/FloatingBanner';
 import { IdeWorkspaceScreen } from './components/IdeWorkspaceScreen';
 import { NetworkIssueLoader } from './components/NetworkIssueLoader';
+import { ProfileScreen } from './components/ProfileScreen';
 import { SignInScreen } from './components/SignInScreen';
 import { StartupBootSequence } from './components/StartupBootSequence';
 import { ScreenName, UserProfile } from './types/axion';
@@ -58,6 +59,7 @@ export default function App() {
   );
   const [isCheckingNetwork, setIsCheckingNetwork] = useState(false);
   const [screen, setScreen] = useState<ScreenName>(() => (initialSession ? 'ide' : 'auth'));
+  const [previousScreen, setPreviousScreen] = useState<'ide' | 'admin'>('ide');
   const [transitionType, setTransitionType] = useState<'push' | 'push_back' | 'none'>('none');
   const [bannerVisible, setBannerVisible] = useState(true);
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
@@ -156,6 +158,44 @@ export default function App() {
     setScreen('ide');
   };
 
+  const handleOpenProfile = () => {
+    if (screen === 'ide' || screen === 'admin') {
+      setPreviousScreen(screen);
+    }
+    setTransitionType('push');
+    setScreen('profile');
+  };
+
+  const handleBackFromProfile = () => {
+    setTransitionType('push_back');
+    setScreen(previousScreen);
+  };
+
+  const handleUpdateProfile = (updates: Partial<UserProfile>) => {
+    const nextUser: UserProfile = {
+      ...user,
+      ...updates,
+    };
+    setUser(nextUser);
+
+    if (typeof window !== 'undefined') {
+      try {
+        const existingRaw = window.localStorage.getItem(SESSION_STORAGE_KEY);
+        if (existingRaw) {
+          const parsed = JSON.parse(existingRaw) as Partial<StoredIdeSession>;
+          if (parsed.hasIdeAccount) {
+            window.localStorage.setItem(
+              SESSION_STORAGE_KEY,
+              JSON.stringify({ ...nextUser, hasIdeAccount: true })
+            );
+          }
+        }
+      } catch {
+        // Ignore storage errors
+      }
+    }
+  };
+
   const handleSignOut = () => {
     if (typeof window !== 'undefined') {
       window.localStorage.removeItem(SESSION_STORAGE_KEY);
@@ -232,6 +272,7 @@ export default function App() {
                 user={user}
                 logoUrl={LOGO_URL}
                 onOpenAdmin={handleOpenAdmin}
+                onOpenProfile={handleOpenProfile}
                 onSignOut={handleSignOut}
                 theme={theme}
                 onToggleTheme={toggleTheme}
@@ -239,8 +280,24 @@ export default function App() {
             )}
             {screen === 'admin' && (
               <AdminControlScreen
+                user={user}
                 onBackToIde={handleBackToIde}
+                onOpenProfile={handleOpenProfile}
                 onLogout={handleSignOut}
+                theme={theme}
+                onToggleTheme={toggleTheme}
+              />
+            )}
+            {screen === 'profile' && (
+              <ProfileScreen
+                user={user}
+                logoUrl={LOGO_URL}
+                previousScreen={previousScreen}
+                onBack={handleBackFromProfile}
+                onOpenIde={handleBackToIde}
+                onOpenAdmin={handleOpenAdmin}
+                onUpdateProfile={handleUpdateProfile}
+                onSignOut={handleSignOut}
                 theme={theme}
                 onToggleTheme={toggleTheme}
               />
