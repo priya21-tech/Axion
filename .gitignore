@@ -1,7 +1,8 @@
 node_modules/
 build/
 dist/
-release/
+release/*
+!release/Axion.exe
 coverage/
 .DS_Store
 *.log
