@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="web_dashboard" name="shell-type"/>
+<title>RelayForge Superadmin — Overview &amp; Telemetry Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    @layer base {
+      html, body { margin: 0; padding: 0; }
+      body { overscroll-behavior: none; }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #131313; }
+    ::-webkit-scrollbar-thumb { background: #353535; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #404751; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "on-tertiary-container": "#ffffff",
+            "error": "#ffb4ab",
+            "on-error-container": "#ffdad6",
+            "outline": "#8a919d",
+            "surface-container-highest": "#353535",
+            "primary-fixed-dim": "#9fcaff",
+            "on-primary-container": "#ffffff",
+            "surface": "#131313",
+            "on-secondary-fixed-variant": "#004a78",
+            "on-primary-fixed": "#001d36",
+            "on-surface-variant": "#c0c7d3",
+            "surface-container": "#202020",
+            "tertiary-fixed-dim": "#61dac1",
+            "on-primary": "#003258",
+            "on-secondary-fixed": "#001d34",
+            "primary-fixed": "#d1e4ff",
+            "secondary-fixed-dim": "#99cbff",
+            "background": "#131313",
+            "on-secondary": "#003355",
+            "surface-bright": "#393939",
+            "tertiary-container": "#008672",
+            "primary": "#9fcaff",
+            "secondary-fixed": "#cfe5ff",
+            "inverse-on-surface": "#303030",
+            "surface-tint": "#9fcaff",
+            "surface-dim": "#131313",
+            "on-primary-fixed-variant": "#00497d",
+            "error-container": "#93000a",
+            "on-tertiary-fixed": "#00201a",
+            "inverse-surface": "#e5e2e1",
+            "on-tertiary": "#00382e",
+            "surface-container-high": "#2a2a2a",
+            "on-surface": "#e5e2e1",
+            "surface-variant": "#353535",
+            "primary-container": "#007acc",
+            "secondary": "#99cbff",
+            "secondary-container": "#005d96",
+            "surface-container-low": "#1b1b1c",
+            "on-secondary-container": "#aed5ff",
+            "on-background": "#e5e2e1",
+            "outline-variant": "#404751",
+            "on-error": "#690005",
+            "inverse-primary": "#0061a4",
+            "on-tertiary-fixed-variant": "#005144",
+            "tertiary": "#61dac1",
+            "tertiary-fixed": "#80f7dc",
+            "surface-container-lowest": "#0e0e0e"
+          },
+          borderRadius: {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          spacing: {
+            "space-xs": "0.125rem",
+            "space-sm": "0.25rem",
+            "space-md": "0.5rem",
+            "space-lg": "0.75rem",
+            "space-xl": "1rem"
+          },
+          fontFamily: {
+            "headline-sm": ["Inter", "sans-serif"],
+            "headline-lg": ["Inter", "sans-serif"],
+            "label-sm": ["Inter", "sans-serif"],
+            "body-sm": ["JetBrains Mono", "monospace"],
+            "label-xs": ["Inter", "sans-serif"],
+            "body-lg": ["JetBrains Mono", "monospace"],
+            "label-md": ["Inter", "sans-serif"],
+            "body-md": ["JetBrains Mono", "monospace"],
+            "headline-md": ["Inter", "sans-serif"]
+          },
+          fontSize: {
+            "body-lg": ["0.875rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "body-md": ["0.8125rem", { "lineHeight": "1.375rem", "fontWeight": "400" }],
+            "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-lg": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "500" }],
+            "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-xs": ["0.625rem", { "lineHeight": "0.75rem", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "headline-md": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-sm": ["0.75rem", { "lineHeight": "1.125rem", "fontWeight": "400" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-background text-on-surface font-label-md text-label-md antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- ==================== FIXED LEFT SIDEBAR ==================== -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-low z-50 flex flex-col border-r border-outline-variant select-none">
+<!-- Brand Header -->
+<div class="h-14 px-space-lg flex items-center justify-between border-b border-outline-variant bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-lg bg-primary-container flex items-center justify-center text-on-primary-container shadow-sm">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">RelayForge</span>
+</div>
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">Developer Platform</span>
+</div>
+</div>
+<span class="px-space-xs py-0.5 rounded text-[10px] font-label-xs font-semibold uppercase tracking-wider bg-surface-container-highest text-secondary border border-outline-variant">Core</span>
+</div>
+<!-- Section Label -->
+<div class="px-space-md py-space-sm border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<span class="font-label-xs text-label-xs font-medium uppercase tracking-wider text-outline">Workspaces &amp; Control</span>
+<span class="material-symbols-outlined text-[15px] text-outline hover:text-on-surface cursor-pointer">unfold_more</span>
+</div>
+<!-- Navigation List -->
+<nav class="flex-1 overflow-y-auto px-space-xs py-space-sm space-y-0.5">
+<!-- Active Item: Overview -->
+<a aria-current="page" class="group flex items-center justify-between px-space-md py-1.5 rounded-lg transition-colors bg-surface-container-high text-on-surface border-l-2 border-primary-container font-semibold" data-path="overview" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-primary">dashboard</span>
+<span class="font-label-md text-label-md">Overview</span>
+</div>
+<span class="font-body-sm text-body-sm px-1.5 py-0.5 rounded bg-primary-container text-on-primary-container font-medium">Live</span>
+</a>
+<!-- Users Management -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="users-management" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">manage_accounts</span>
+<span class="font-label-md text-label-md">Users Management</span>
+</div>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-surface-container-highest text-on-surface-variant">1.2k</span>
+</a>
+<!-- Projects & Workspaces -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="projects-workspaces" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">workspaces</span>
+<span class="font-label-md text-label-md">Projects &amp; Workspaces</span>
+</div>
+</a>
+<!-- AI Models & Routing -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="ai-models-routing" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">neurology</span>
+<span class="font-label-md text-label-md">AI Models &amp; Routing</span>
+</div>
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+</a>
+<!-- API & Token Usage -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="api-token-usage" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">toll</span>
+<span class="font-label-md text-label-md">API &amp; Token Usage</span>
+</div>
+</a>
+<!-- Agent Tasks -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="agent-tasks" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">smart_toy</span>
+<span class="font-label-md text-label-md">Agent Tasks</span>
+</div>
+<span class="font-label-xs text-label-xs px-1.5 py-0.5 rounded bg-surface-container-highest text-secondary font-medium">18 Run</span>
+</a>
+<!-- GitHub Integrations -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="github-integrations" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">code</span>
+<span class="font-label-md text-label-md">GitHub Integrations</span>
+</div>
+</a>
+<!-- Synchronisation Logs -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="synchronisation-logs" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">sync_alt</span>
+<span class="font-label-md text-label-md">Synchronisation Logs</span>
+</div>
+</a>
+<!-- Infrastructure Header -->
+<div class="pt-space-md pb-space-xs px-space-md">
+<span class="font-label-xs text-label-xs font-semibold uppercase tracking-wider text-outline">Infrastructure</span>
+</div>
+<!-- System Health & Infra -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="system-health-infra" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">monitoring</span>
+<span class="font-label-md text-label-md">System Health &amp; Infra</span>
+</div>
+<span class="font-body-sm text-body-sm text-tertiary">99.98%</span>
+</a>
+<!-- Security & Audit Logs -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="security-audit-logs" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">shield</span>
+<span class="font-label-md text-label-md">Security &amp; Audit Logs</span>
+</div>
+</a>
+<!-- Settings -->
+<a class="group flex items-center justify-between px-space-md py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="settings" href="#">
+<div class="flex items-center gap-space-md">
+<span class="material-symbols-outlined text-[18px] text-outline group-hover:text-on-surface">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</div>
+</a>
+</nav>
+<!-- Bottom Cluster Status Widget -->
+<div class="p-space-md border-t border-outline-variant bg-surface-container-lowest">
+<div class="rounded border border-outline-variant bg-surface-container-low p-space-sm space-y-space-xs">
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="font-label-xs text-label-xs font-semibold uppercase tracking-wider text-outline">Cluster Status</span>
+<span class="inline-flex items-center gap-1 font-body-sm text-body-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>Cluster Active
+          </span>
+</div>
+<div class="space-y-1.5 pt-1">
+<div class="space-y-0.5">
+<div class="flex justify-between font-body-sm text-body-sm">
+<span class="text-outline">CPU</span>
+<span class="text-on-surface font-medium">38%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 38%"></div>
+</div>
+</div>
+<div class="space-y-0.5">
+<div class="flex justify-between font-body-sm text-body-sm">
+<span class="text-outline">Memory</span>
+<span class="text-on-surface font-medium">62%</span>
+</div>
+<div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 62%"></div>
+</div>
+</div>
+</div>
+<div class="pt-1 border-t border-outline-variant flex items-center justify-between font-body-sm text-body-sm">
+<span class="text-outline">Gateway</span>
+<span class="text-secondary font-mono text-[11px]">mesh-us-e1</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- ==================== MAIN CONTENT WRAPPER ==================== -->
+<div class="pl-64">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant z-40 px-space-lg flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md min-w-0 flex-1">
+<div class="flex items-center gap-space-sm shrink-0">
+<span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">RelayForge</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-label-xs font-bold uppercase tracking-wider bg-error-container text-on-error-container border border-error/30">Superadmin Console</span>
+</div>
+<div class="h-4 w-px bg-outline-variant shrink-0"></div>
+<!-- Environment Cluster Selector -->
+<div class="flex items-center gap-1.5 px-space-sm py-1 rounded bg-surface-container border border-outline-variant shrink-0 cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Production</span>
+<span class="text-outline font-body-sm text-body-sm">(us-east-1)</span>
+<span class="material-symbols-outlined text-[16px] text-outline">arrow_drop_down</span>
+</div>
+<div class="hidden xl:flex items-center gap-1.5 text-on-surface-variant shrink-0">
+<span class="material-symbols-outlined text-[16px] text-tertiary">check_circle</span>
+<span class="font-label-xs text-label-xs text-outline">Operational <span class="font-body-sm text-body-sm text-tertiary font-medium">99.99%</span></span>
+</div>
+<!-- Global Search Bar -->
+<div class="relative flex-1 max-w-md">
+<div class="flex items-center w-full h-8 px-space-sm rounded bg-surface-container-low border border-outline-variant text-on-surface-variant focus-within:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-[18px] text-outline mr-2">search</span>
+<input class="w-full bg-transparent border-0 p-0 text-on-surface font-label-md text-label-md placeholder:text-outline focus:outline-none focus:ring-0" placeholder="Search users, tasks, repos, audit logs..." type="text"/>
+<kbd class="font-body-sm text-body-sm px-1.5 py-0.5 rounded bg-surface-container-highest border border-outline-variant text-outline text-[11px]">⌘K</kbd>
+</div>
+</div>
+</div>
+<!-- Right Header Actions & Admin Profile -->
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="relative p-1.5 rounded hover:bg-surface-container-high text-outline hover:text-on-surface transition-colors" title="System Notifications" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1 right-1 w-4 h-4 rounded-full bg-error-container text-on-error-container text-[10px] font-bold flex items-center justify-center leading-none border border-surface-container-lowest">3</span>
+</button>
+<div class="h-4 w-px bg-outline-variant"></div>
+<!-- Admin Profile with Dropdown Menu Trigger -->
+<div class="relative group">
+<div class="flex items-center gap-space-sm pl-1 pr-1.5 py-1 rounded hover:bg-surface-container-high transition-colors cursor-pointer">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center font-bold text-on-primary text-xs">
+              JV
+            </div>
+<div class="flex flex-col text-left">
+<div class="flex items-center gap-1">
+<span class="font-label-md text-label-md font-semibold text-on-surface leading-tight">Julian Vance</span>
+<span class="material-symbols-outlined text-[14px] text-outline group-hover:rotate-180 transition-transform">expand_more</span>
+</div>
+<span class="font-label-xs text-label-xs text-outline leading-tight">Principal Arch · Superadmin</span>
+</div>
+</div>
+<!-- Dropdown Menu -->
+<div class="absolute right-0 top-full mt-1 w-56 bg-surface-container-low border border-outline-variant rounded-lg shadow-2xl py-1 hidden group-hover:block hover:block z-50">
+<div class="px-3 py-2 border-b border-outline-variant">
+<p class="font-label-md text-label-md text-on-surface font-semibold">Julian Vance</p>
+<p class="font-body-sm text-body-sm text-outline truncate">julian.vance@relayforge.internal</p>
+</div>
+<a class="flex items-center gap-2 px-3 py-2 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[16px] text-outline">manage_accounts</span>
+<span>Account Settings</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[16px] text-tertiary">verified_user</span>
+<span>Security &amp; 2FA</span>
+</a>
+<a class="flex items-center gap-2 px-3 py-2 text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[16px] text-outline">history</span>
+<span>Audit Log</span>
+</a>
+<div class="border-t border-outline-variant my-1"></div>
+<a class="flex items-center gap-2 px-3 py-2 text-error hover:bg-error-container/20 transition-colors font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined text-[16px]">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Dashboard Viewport -->
+<main class="relative pt-14 bg-surface min-h-screen text-on-surface pb-16">
+<div class="flex flex-col w-full">
+<!-- Top Command & Status Ribbon -->
+<section class="bg-surface-container-low px-space-lg py-space-md border-b border-outline-variant">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Overview &amp; Telemetry Dashboard</span>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-0.5 rounded bg-surface-container-highest text-tertiary font-body-sm text-body-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+                  LIVE TELEMETRY STREAM
+                </span>
+<span class="px-2 py-0.5 rounded bg-surface-container border border-outline-variant text-outline font-body-sm text-body-sm text-[11px]">
+                  Simulated demonstration dataset
+                </span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant mt-0.5">
+                Centralized real-time observability across user traffic, AI model inference, agent runners, and git synchronisations.
+              </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="h-7 px-space-md rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 border border-outline-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-tertiary">date_range</span>
+<span>Past 30 Days</span>
+</button>
+<button class="h-7 px-space-md rounded bg-surface-container hover:bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center gap-1.5 border border-outline-variant transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">download</span>
+<span>Export Telemetry</span>
+</button>
+<button class="h-7 px-space-md rounded bg-primary-container text-on-primary-container font-label-md text-label-md font-medium hover:bg-secondary-container flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">refresh</span>
+<span>Sync Node Snapshot</span>
+</button>
+</div>
+</div>
+<!-- ==================== 8-KPI METRICS GRID ==================== -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm mt-space-md">
+<!-- 1. Total Registered Users -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Total Registered Users</span>
+<span class="material-symbols-outlined text-[18px] text-primary">groups</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface font-mono">24,892</span>
+<span class="inline-flex items-center gap-0.5 text-tertiary font-body-sm text-body-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+14.2% MoM
+                </span>
+</div>
+<!-- Sparkline SVG -->
+<div class="mt-2 h-7 w-full">
+<svg class="w-full h-full text-primary" fill="none" preserveaspectratio="none" viewbox="0 0 100 24">
+<path d="M0 20 L15 17 L30 19 L45 13 L60 14 L75 8 L90 10 L100 2" stroke="currentColor" stroke-linecap="round" stroke-width="2"></path>
+<path d="M0 20 L15 17 L30 19 L45 13 L60 14 L75 8 L90 10 L100 2 L100 24 L0 24 Z" fill="currentColor" fill-opacity="0.1"></path>
+</svg>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-outline-variant/60 font-body-sm text-[11px] text-outline mt-1">
+<span>Enterprise: <span class="text-on-surface">3,420</span></span>
+<span>Community: <span class="text-on-surface">21,472</span></span>
+</div>
+</div>
+<!-- 2. Active Users (24h) -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Active Users (24h)</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">sensors</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface font-mono">6,420</span>
+<span class="font-body-sm text-body-sm text-secondary font-mono">25.8% DAU</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 49.5%"></div>
+</div>
+<div class="flex items-center justify-between pt-2 font-body-sm text-[11px] text-outline">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span class="text-on-surface font-mono">3,180</span> active WS streams
+                </span>
+<span class="text-outline">Peak: 8,914</span>
+</div>
+</div>
+<!-- 3. Connected GitHub Accounts -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Connected GitHub Accounts</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">hub</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-tertiary font-mono">19,410</span>
+<span class="font-body-sm text-body-sm text-tertiary font-semibold">94.2% sync rate</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 94.2%"></div>
+</div>
+<div class="flex items-center justify-between pt-2 font-body-sm text-[11px] text-outline">
+<span>Valid OAuth tokens active</span>
+<span class="text-tertiary font-mono">418 expiring &lt;7d</span>
+</div>
+</div>
+<!-- 4. Total Projects -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Total Projects</span>
+<span class="material-symbols-outlined text-[18px] text-primary">folder_open</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface font-mono">42,150</span>
+<span class="font-body-sm text-body-sm text-outline font-mono">active repos</span>
+</div>
+<div class="flex items-center gap-1.5 mt-3">
+<div class="h-1.5 bg-primary-container rounded-l-full" style="width: 62%" title="TypeScript/JavaScript 62%"></div>
+<div class="h-1.5 bg-tertiary" style="width: 24%" title="Rust/Go 24%"></div>
+<div class="h-1.5 bg-secondary rounded-r-full" style="width: 14%" title="Python/Other 14%"></div>
+</div>
+<div class="flex items-center justify-between pt-2 font-body-sm text-[11px] text-outline">
+<span>TS: 62% · Rust: 24% · Py: 14%</span>
+<span class="text-primary font-mono">+318 this wk</span>
+</div>
+</div>
+<!-- 5. AI Requests (24h) -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">AI Requests (24h)</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">neurology</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-secondary font-mono">1.48M</span>
+<span class="font-body-sm text-body-sm text-outline">tokens / 184.2k queries</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 68%"></div>
+</div>
+<div class="flex items-center justify-between pt-2 font-body-sm text-[11px] text-outline">
+<span>Throughput: <span class="text-on-surface font-mono font-medium">12.4 req/s</span></span>
+<span class="text-secondary font-mono">Cache Hit: 88.3%</span>
+</div>
+</div>
+<!-- 6. Agent Success Rate -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Agent Success Rate</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">check_circle</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-tertiary font-mono">98.4%</span>
+<span class="font-body-sm text-body-sm text-tertiary">41,200 runs ok</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-tertiary-container rounded-full" style="width: 98.4%"></div>
+</div>
+<div class="flex items-center justify-between pt-2 font-body-sm text-[11px] text-outline">
+<span>AST Pass: <span class="text-tertiary font-mono font-medium">99.2%</span></span>
+<span>Rollback auto-clean</span>
+</div>
+</div>
+<!-- 7. Failed Agent Tasks -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">Failed Agent Tasks</span>
+<span class="material-symbols-outlined text-[18px] text-error">error</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-error font-mono">1.6%</span>
+<span class="font-body-sm text-body-sm text-error font-mono">672 tasks</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-error rounded-full" style="width: 16%"></div>
+</div>
+<div class="flex items-center justify-between pt-2 font-body-sm text-[11px] text-outline">
+<span>Degraded / auto-rolled</span>
+<span class="text-outline font-mono">max retry: x3</span>
+</div>
+</div>
+<!-- 8. API Usage & Latency -->
+<div class="bg-surface-container p-space-md rounded border border-outline-variant relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-xs text-label-xs uppercase tracking-wider">API Usage &amp; Latency</span>
+<span class="material-symbols-outlined text-[18px] text-primary">speed</span>
+</div>
+<div class="flex items-baseline justify-between mt-1">
+<span class="font-headline-md text-headline-md font-bold text-on-surface font-mono">42.8M</span>
+<span class="font-body-sm text-body-sm text-tertiary font-mono font-medium">P95: 142ms</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 82%"></div>
+</div>
+<div class="flex items-center justify-between pt-2 font-body-sm text-[11px] text-outline">
+<span>P50: <span class="text-on-surface font-mono">38ms</span> · P99: <span class="text-on-surface font-mono">298ms</span></span>
+<span class="text-tertiary font-mono">0.002% err</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== ANALYTICS SECTION (CHARTS) ==================== -->
+<div class="p-space-lg space-y-space-md">
+<!-- Row 1: 30-Day Concurrency & AI Model Distribution -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-space-md">
+<!-- Chart 1: User Registration & Active Concurrency Trend (2 Cols) -->
+<div class="xl:col-span-2 bg-surface-container-low rounded border border-outline-variant p-space-md flex flex-col justify-between">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-outline-variant pb-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">User Registration &amp; Active Concurrency Trend</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-secondary font-mono text-[10px]">30-DAY TRACE</span>
+</div>
+<p class="font-label-xs text-label-xs text-outline mt-0.5">Telemetry comparing Web IDE Core sessions vs Mobile Sync Companion streams (Peak 8,914 usr concurrent).</p>
+</div>
+<div class="flex items-center gap-3 font-body-sm text-body-sm">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+<span class="text-on-surface-variant">Web IDE Core</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<span class="text-on-surface-variant">Mobile Sync Companion</span>
+</div>
+</div>
+</div>
+<!-- High Density SVG Chart Area -->
+<div class="relative h-64 w-full mt-3">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 800 220">
+<defs>
+<lineargradient id="primaryGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#007acc" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#007acc" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="tertiaryGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#61dac1" stop-opacity="0.3"></stop>
+<stop offset="100%" stop-color="#61dac1" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Grid Lines -->
+<line stroke="#2a2a2a" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="800" y1="30" y2="30"></line>
+<line stroke="#2a2a2a" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="800" y1="80" y2="80"></line>
+<line stroke="#2a2a2a" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="800" y1="130" y2="130"></line>
+<line stroke="#2a2a2a" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="800" y1="180" y2="180"></line>
+<!-- Axis labels inside graph -->
+<text fill="#8a919d" font-family="JetBrains Mono" font-size="10" x="10" y="26">8,000 req/s</text>
+<text fill="#8a919d" font-family="JetBrains Mono" font-size="10" x="10" y="76">6,000 req/s</text>
+<text fill="#8a919d" font-family="JetBrains Mono" font-size="10" x="10" y="126">4,000 req/s</text>
+<text fill="#8a919d" font-family="JetBrains Mono" font-size="10" x="10" y="176">2,000 req/s</text>
+<!-- Web IDE Core Area + Stroke -->
+<path d="M 0,160 Q 40,140 80,145 T 160,110 T 240,125 T 320,80 T 400,95 T 480,50 T 560,70 T 640,40 T 720,55 T 800,32 L 800,210 L 0,210 Z" fill="url(#primaryGrad)"></path>
+<path d="M 0,160 Q 40,140 80,145 T 160,110 T 240,125 T 320,80 T 400,95 T 480,50 T 560,70 T 640,40 T 720,55 T 800,32" fill="none" stroke="#007acc" stroke-width="2.5"></path>
+<!-- Mobile Sync Companion Area + Stroke -->
+<path d="M 0,185 Q 40,175 80,180 T 160,160 T 240,150 T 320,135 T 400,120 T 480,110 T 560,95 T 640,85 T 720,70 T 800,60 L 800,210 L 0,210 Z" fill="url(#tertiaryGrad)"></path>
+<path d="M 0,185 Q 40,175 80,180 T 160,160 T 240,150 T 320,135 T 400,120 T 480,110 T 560,95 T 640,85 T 720,70 T 800,60" fill="none" stroke="#61dac1" stroke-width="2"></path>
+<!-- Peak Indicator -->
+<circle cx="640" cy="40" fill="#9fcaff" r="4" stroke="#003258" stroke-width="2"></circle>
+<line stroke="#9fcaff" stroke-dasharray="2 2" stroke-width="1" x1="640" x2="640" y1="40" y2="210"></line>
+<text fill="#9fcaff" font-family="JetBrains Mono" font-size="10" font-weight="bold" x="646" y="38">Peak: 8,914 usr</text>
+</svg>
+</div>
+<!-- Bottom Timeline Axes -->
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant font-body-sm text-[11px] text-outline">
+<span>Day -30 (02/12)</span>
+<span>Day -20 (02/22)</span>
+<span>Day -10 (03/04)</span>
+<span>Day -5 (03/09)</span>
+<span class="text-tertiary">Live Today (03/14)</span>
+</div>
+</div>
+<!-- Chart 2: AI Model Routing Distribution (Donut & Breakdown) -->
+<div class="bg-surface-container-low rounded border border-outline-variant p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<div>
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">AI Model Routing</span>
+<p class="font-label-xs text-label-xs text-outline mt-0.5">Inference traffic breakdown &amp; SLA compliance</p>
+</div>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest text-tertiary font-mono text-[11px]">99.98% SLA</span>
+</div>
+<!-- Donut Chart & Metrics Visual -->
+<div class="flex items-center justify-center my-4">
+<div class="relative w-44 h-44 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<!-- Base circle -->
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4"></path>
+<!-- Claude 3.5 Sonnet: 58% (dasharray 58, 42) -->
+<path class="text-primary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="58, 100" stroke-linecap="round" stroke-width="4"></path>
+<!-- GPT-4o: 26% (offset 58, dasharray 26, 74) -->
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="26, 100" stroke-dashoffset="-58" stroke-linecap="round" stroke-width="4"></path>
+<!-- DeepSeek-Coder: 12% (offset 84, dasharray 12, 88) -->
+<path class="text-tertiary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="12, 100" stroke-dashoffset="-84" stroke-linecap="round" stroke-width="4"></path>
+<!-- Self-Hosted vLLM: 4% (offset 96, dasharray 4, 96) -->
+<path class="text-outline" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="4, 100" stroke-dashoffset="-96" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface font-mono">1.48M</span>
+<span class="font-label-xs text-label-xs text-outline uppercase tracking-wider">tokens / 24h</span>
+</div>
+</div>
+</div>
+<!-- Legend & Detailed Breakdown -->
+<div class="space-y-1.5 pt-1">
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container"></span>
+                      Claude 3.5 Sonnet
+                    </span>
+<span class="font-mono text-on-surface font-medium">58% <span class="text-outline font-normal">(858k)</span></span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                      OpenAI GPT-4o
+                    </span>
+<span class="font-mono text-on-surface font-medium">26% <span class="text-outline font-normal">(384k)</span></span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+                      DeepSeek-Coder v2.5
+                    </span>
+<span class="font-mono text-on-surface font-medium">12% <span class="text-outline font-normal">(177k)</span></span>
+</div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="flex items-center gap-1.5 text-outline">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+                      Self-Hosted vLLM (H100)
+                    </span>
+<span class="font-mono text-outline font-medium">4% <span class="text-outline/70 font-normal">(59k)</span></span>
+</div>
+</div>
+</div>
+<div class="mt-3 pt-2 border-t border-outline-variant flex items-center justify-between font-body-sm text-[11px]">
+<span class="text-outline">Routing fallback rate: <span class="text-tertiary font-mono">0.04%</span></span>
+<span class="text-tertiary font-mono font-medium">All Models Healthy</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Agent Execution & Error Ceiling + Git Sync Pulse -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<!-- Chart 3: Agent Execution & Error Ceiling (14-day daily bar chart with 2.5% red threshold line) -->
+<div class="bg-surface-container-low rounded border border-outline-variant p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Agent Execution &amp; Error Ceiling</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-tertiary font-mono text-[10px]">14-DAY DAG AUDIT</span>
+</div>
+<p class="font-label-xs text-label-xs text-outline mt-0.5">Daily task volume with 2.5% anomaly safety ceiling (Current 1.6% fault rate).</p>
+</div>
+<div class="flex items-center gap-3 font-body-sm text-body-sm">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-tertiary"></span>Completed</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded bg-error"></span>Failed/Retry</span>
+<span class="flex items-center gap-1 text-error"><span class="w-3 border-t-2 border-dashed border-error"></span>2.5% Ceiling</span>
+</div>
+</div>
+<!-- Bar Visualization with Threshold -->
+<div class="relative h-44 w-full mt-3 flex items-end justify-between gap-1 pt-6 pb-4">
+<!-- 2.5% Red Guardrail Line -->
+<div class="absolute left-0 right-0 top-12 border-t border-dashed border-error z-10 flex items-center justify-end pr-2">
+<span class="bg-surface-container-low text-error text-[10px] font-mono px-1 font-bold">2.5% Anomaly Guardrail</span>
+</div>
+<!-- 14 Daily Bars (Completed vs Failed) -->
+<!-- Day 1 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 72%">
+<div class="bg-error w-full" style="height: 2.1%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/01</span>
+</div>
+<!-- Day 2 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 78%">
+<div class="bg-error w-full" style="height: 1.8%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/02</span>
+</div>
+<!-- Day 3 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 84%">
+<div class="bg-error w-full" style="height: 1.4%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/03</span>
+</div>
+<!-- Day 4 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 80%">
+<div class="bg-error w-full" style="height: 1.6%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/04</span>
+</div>
+<!-- Day 5 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 65%">
+<div class="bg-error w-full" style="height: 1.2%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/05</span>
+</div>
+<!-- Day 6 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 69%">
+<div class="bg-error w-full" style="height: 1.5%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/06</span>
+</div>
+<!-- Day 7 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 88%">
+<div class="bg-error w-full" style="height: 2.0%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/07</span>
+</div>
+<!-- Day 8 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 92%">
+<div class="bg-error w-full" style="height: 1.7%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/08</span>
+</div>
+<!-- Day 9 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 96%">
+<div class="bg-error w-full" style="height: 1.9%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/09</span>
+</div>
+<!-- Day 10 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 89%">
+<div class="bg-error w-full" style="height: 1.5%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/10</span>
+</div>
+<!-- Day 11 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 94%">
+<div class="bg-error w-full" style="height: 1.6%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/11</span>
+</div>
+<!-- Day 12 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 97%">
+<div class="bg-error w-full" style="height: 1.4%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/12</span>
+</div>
+<!-- Day 13 -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden" style="height: 95%">
+<div class="bg-error w-full" style="height: 1.8%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-outline font-mono">03/13</span>
+</div>
+<!-- Day 14 (Today) -->
+<div class="flex-1 flex flex-col items-center gap-1 h-full justify-end group">
+<div class="w-full max-w-[20px] bg-surface-container-highest rounded-t flex flex-col justify-end overflow-hidden border border-tertiary" style="height: 98%">
+<div class="bg-error w-full" style="height: 1.6%"></div>
+<div class="bg-tertiary w-full flex-1"></div>
+</div>
+<span class="font-body-sm text-[9px] text-tertiary font-bold font-mono">Today</span>
+</div>
+</div>
+<div class="pt-2 border-t border-outline-variant flex items-center justify-between font-body-sm text-[11px] text-outline">
+<span>Avg duration: <span class="text-on-surface font-mono">14.8s</span></span>
+<span class="text-tertiary font-mono">Zero unrecoverable DAG deadlocks in 14d</span>
+</div>
+</div>
+<!-- Chart 4: Git Sync & Mobile Handoff Pulse -->
+<div class="bg-surface-container-low rounded border border-outline-variant p-space-md flex flex-col justify-between">
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Git Sync &amp; Mobile Handoff Pulse</span>
+<span class="inline-flex items-center gap-1 px-1.5 py-0.2 rounded bg-tertiary/10 text-tertiary font-mono text-[10px]">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-ping"></span>2,419 syncs/h
+                    </span>
+</div>
+<p class="font-label-xs text-label-xs text-outline mt-0.5">Real-time push events, cross-device commit states, and webhook reconciliations (0.12s loop).</p>
+</div>
+<span class="text-secondary font-mono text-body-sm text-body-sm">P99: 120ms</span>
+</div>
+<!-- Real-Time Step Pulse Graphic -->
+<div class="relative h-44 w-full mt-3">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 500 160">
+<defs>
+<lineargradient id="stepGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#99cbff" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#99cbff" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Background subtle grid -->
+<line stroke="#2a2a2a" stroke-width="1" x1="0" x2="500" y1="40" y2="40"></line>
+<line stroke="#2a2a2a" stroke-width="1" x1="0" x2="500" y1="80" y2="80"></line>
+<line stroke="#2a2a2a" stroke-width="1" x1="0" x2="500" y1="120" y2="120"></line>
+<!-- Step Pulse Path -->
+<path d="M 0,130 L 30,130 L 30,95 L 60,95 L 60,110 L 90,110 L 90,60 L 120,60 L 120,90 L 150,90 L 150,45 L 180,45 L 180,75 L 210,75 L 210,30 L 240,30 L 240,85 L 270,85 L 270,50 L 300,50 L 300,65 L 330,65 L 330,25 L 360,25 L 360,70 L 390,70 L 390,40 L 420,40 L 420,95 L 450,95 L 450,35 L 480,35 L 480,20 L 500,20 L 500,160 L 0,160 Z" fill="url(#stepGrad)"></path>
+<path d="M 0,130 L 30,130 L 30,95 L 60,95 L 60,110 L 90,110 L 90,60 L 120,60 L 120,90 L 150,90 L 150,45 L 180,45 L 180,75 L 210,75 L 210,30 L 240,30 L 240,85 L 270,85 L 270,50 L 300,50 L 300,65 L 330,65 L 330,25 L 360,25 L 360,70 L 390,70 L 390,40 L 420,40 L 420,95 L 450,95 L 450,35 L 480,35 L 480,20 L 500,20" fill="none" stroke="#99cbff" stroke-width="2"></path>
+<!-- Live head node -->
+<circle cx="500" cy="20" fill="#99cbff" r="4"></circle>
+</svg>
+</div>
+<div class="pt-2 border-t border-outline-variant grid grid-cols-3 gap-2 font-body-sm text-[11px] text-outline text-center">
+<div>Webhooks: <span class="text-on-surface font-mono font-medium">99.9% ack</span></div>
+<div>Diff Compression: <span class="text-tertiary font-mono font-medium">84.2%</span></div>
+<div>Sync Lag: <span class="text-secondary font-mono font-medium">18ms</span></div>
+</div>
+</div>
+</div>
+<!-- ==================== REAL-TIME ACTIVITY & DIAGNOSTICS ==================== -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-space-md">
+<!-- Left 2 Cols: Recent Cross-Device Sync Events Stream Table -->
+<div class="xl:col-span-2 bg-surface-container-low rounded border border-outline-variant overflow-hidden flex flex-col">
+<div class="px-space-md py-2.5 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-tertiary">sync</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Recent Cross-Device Sync Events</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-body-sm text-[11px] text-outline">showing live tail (5 events)</span>
+<button class="text-outline hover:text-on-surface transition-colors" title="Filter Sync Table">
+<span class="material-symbols-outlined text-[16px]">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Table -->
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-outline font-label-xs text-label-xs uppercase tracking-wider border-b border-outline-variant">
+<th class="py-2 px-space-md font-medium w-28">Commit</th>
+<th class="py-2 px-space-md font-medium">Repository</th>
+<th class="py-2 px-space-md font-medium">Handoff Client</th>
+<th class="py-2 px-space-md font-medium">Branch</th>
+<th class="py-2 px-space-md font-medium w-28 text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/40 font-body-sm text-body-sm text-on-surface">
+<!-- Event 1 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-space-md font-mono text-tertiary font-medium">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest border border-outline-variant">7f1a8c4</span>
+</td>
+<td class="py-2.5 px-space-md font-medium">relayforge-core</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">smartphone</span>
+<span>iPhone 15 Pro (Mesh-01)</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md font-mono text-outline text-[11px]">feat/webrtc-daemon</td>
+<td class="py-2.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-tertiary/10 text-tertiary text-[11px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Synced
+                        </span>
+</td>
+</tr>
+<!-- Event 2 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-space-md font-mono text-secondary font-medium">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest border border-outline-variant">e4a19c0</span>
+</td>
+<td class="py-2.5 px-space-md font-medium">relayforge-diff-engine</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">laptop_mac</span>
+<span>MacBook Pro M3 Max</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md font-mono text-outline text-[11px]">patch/binary-compressor</td>
+<td class="py-2.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-secondary/10 text-secondary text-[11px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Reconciled
+                        </span>
+</td>
+</tr>
+<!-- Event 3 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-space-md font-mono text-outline font-medium">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest border border-outline-variant">9b23d11</span>
+</td>
+<td class="py-2.5 px-space-md font-medium">rf-cross-device-sync</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-outline">dns</span>
+<span>Linux Headless Runner</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md font-mono text-outline text-[11px]">main</td>
+<td class="py-2.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-tertiary/10 text-tertiary text-[11px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Synced
+                        </span>
+</td>
+</tr>
+<!-- Event 4 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-space-md font-mono text-outline font-medium">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest border border-outline-variant">c380fa2</span>
+</td>
+<td class="py-2.5 px-space-md font-medium">relayforge-mobile</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-primary">smartphone</span>
+<span>iPhone 15 Pro (Mesh-01)</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md font-mono text-outline text-[11px]">mobile-patch-12</td>
+<td class="py-2.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-surface-container text-outline text-[11px] font-medium">
+                          Auto-Rolled
+                        </span>
+</td>
+</tr>
+<!-- Event 5 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-2.5 px-space-md font-mono text-tertiary font-medium">
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest border border-outline-variant">b82a7f8</span>
+</td>
+<td class="py-2.5 px-space-md font-medium">relayforge-telemetry</td>
+<td class="py-2.5 px-space-md">
+<div class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px] text-secondary">laptop_mac</span>
+<span>MacBook Pro M3 Max</span>
+</div>
+</td>
+<td class="py-2.5 px-space-md font-mono text-outline text-[11px]">feat/prometheus-export</td>
+<td class="py-2.5 px-space-md text-right">
+<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-tertiary/10 text-tertiary text-[11px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>Synced
+                        </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right 1 Col: Live Service Diagnostics Card -->
+<div class="bg-surface-container-low rounded border border-outline-variant p-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between border-b border-outline-variant pb-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">health_and_safety</span>
+<span class="font-headline-sm text-headline-sm font-semibold text-on-surface">Service Diagnostics</span>
+</div>
+<span class="px-1.5 py-0.2 rounded bg-tertiary/10 text-tertiary font-mono text-[10px]">ALL GREEN</span>
+</div>
+<!-- Diagnostics Stack -->
+<div class="space-y-3 pt-3">
+<!-- Model Gateway Mesh -->
+<div class="p-2.5 rounded bg-surface-container border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<div>
+<p class="font-label-md text-label-md font-medium text-on-surface">Model Gateway Mesh</p>
+<p class="font-body-sm text-[11px] text-outline">HTTP/2 Envoy Ingress Proxy</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-sm text-body-sm text-tertiary font-mono font-medium">Healthy</span>
+<p class="font-body-sm text-[11px] text-outline">42ms</p>
+</div>
+</div>
+<!-- WebSocket Daemon -->
+<div class="p-2.5 rounded bg-surface-container border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<div>
+<p class="font-label-md text-label-md font-medium text-on-surface">WebSocket Daemon</p>
+<p class="font-body-sm text-[11px] text-outline">Async Socket Broadcast Pool</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-sm text-body-sm text-tertiary font-mono font-medium">Healthy</span>
+<p class="font-body-sm text-[11px] text-secondary font-mono">14,200 conns</p>
+</div>
+</div>
+<!-- Redis Sync Memory Pool -->
+<div class="p-2.5 rounded bg-surface-container border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary"></span>
+<div>
+<p class="font-label-md text-label-md font-medium text-on-surface">Redis Sync Memory Pool</p>
+<p class="font-body-sm text-[11px] text-outline">Cluster 6-shard in-memory</p>
+</div>
+</div>
+<div class="text-right">
+<span class="font-body-sm text-body-sm text-tertiary font-mono font-medium">99.99%</span>
+<p class="font-body-sm text-[11px] text-outline">0 dropped</p>
+</div>
+</div>
+<!-- Active Incident Advisory Notice -->
+<div class="p-2.5 rounded bg-surface-container-high border border-outline-variant flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[18px] text-secondary mt-0.5">info</span>
+<div>
+<p class="font-label-md text-label-md font-semibold text-on-surface">Active Incident Advisory</p>
+<p class="font-body-sm text-[11px] text-on-surface-variant mt-0.5 leading-relaxed">
+                        No Sev-1/2 incidents declared. Scheduled database partition re-indexing planned for Sunday 02:00 UTC (zero downtime).
+                      </p>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-3 border-t border-outline-variant flex items-center justify-between text-outline font-body-sm text-[11px]">
+<span>Telemetry cycle: <span class="text-on-surface font-mono">500ms</span></span>
+<a class="text-primary hover:underline flex items-center gap-0.5" href="#">
+<span>Full Infra Topology</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== FLOATING NOTIFICATION BANNER / TOAST ==================== -->
+<div class="fixed bottom-4 right-4 z-50 flex items-center gap-3 px-3.5 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant shadow-2xl text-on-surface max-w-md animate-fade-in" id="toast-banner">
+<div class="w-2 h-2 rounded-full bg-secondary shrink-0 animate-pulse"></div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md font-medium text-on-surface truncate">
+              eu-west-1: Webhook latency spike (280ms)
+            </span>
+<span class="font-body-sm text-[11px] text-secondary">
+              Fallback queue active — zero lost payload
+            </span>
+</div>
+<div class="flex items-center gap-1.5 shrink-0 ml-2">
+<button class="px-2 py-1 rounded bg-primary-container text-on-primary-container font-label-xs text-label-xs font-semibold hover:bg-secondary-container transition-colors" type="button">
+              Investigate
+            </button>
+<button class="p-1 rounded text-outline hover:text-on-surface hover:bg-surface-container transition-colors" onclick="document.getElementById('toast-banner').remove()" title="Dismiss" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

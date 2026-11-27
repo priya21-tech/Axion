@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_blank" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"on-tertiary":"#00382e","on-primary-fixed":"#001d36","on-secondary":"#003355","outline":"#8a919d","tertiary-container":"#008672","primary":"#9fcaff","on-primary-container":"#ffffff","on-tertiary-container":"#ffffff","outline-variant":"#404751","surface-bright":"#393939","secondary-fixed":"#cfe5ff","secondary-fixed-dim":"#99cbff","inverse-surface":"#e5e2e1","on-secondary-fixed":"#001d34","on-primary":"#003258","inverse-primary":"#0061a4","primary-fixed-dim":"#9fcaff","surface-container-highest":"#353535","on-tertiary-fixed-variant":"#005144","surface-container-lowest":"#0e0e0e","on-error":"#690005","tertiary-fixed-dim":"#61dac1","on-error-container":"#ffdad6","surface-container-high":"#2a2a2a","secondary-container":"#005d96","on-tertiary-fixed":"#00201a","surface":"#131313","on-secondary-fixed-variant":"#004a78","on-surface":"#e5e2e1","inverse-on-surface":"#303030","surface-container":"#202020","surface-dim":"#131313","primary-container":"#007acc","on-background":"#e5e2e1","primary-fixed":"#d1e4ff","background":"#131313","error":"#ffb4ab","surface-tint":"#9fcaff","on-secondary-container":"#aed5ff","on-surface-variant":"#c0c7d3","tertiary":"#61dac1","error-container":"#93000a","surface-container-low":"#1b1b1c","tertiary-fixed":"#80f7dc","surface-variant":"#353535","on-primary-fixed-variant":"#00497d","secondary":"#99cbff"},borderRadius:{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},spacing:{"space-xl":"1rem","space-sm":"0.25rem","margin":"0.5rem","space-md":"0.5rem","margin-desktop":"0.75rem","gutter":"0.5rem","space-xs":"0.125rem","space-lg":"0.75rem","gutter-desktop":"0.75rem"},fontFamily:{"body-sm":["JetBrains Mono"],"label-sm":["Inter"],"label-md":["Inter"],"headline-lg":["Inter"],"headline-md":["Inter"],"body-md":["JetBrains Mono"],"body-lg":["JetBrains Mono"],"label-xs":["Inter"],"headline-sm":["Inter"],"headline-lg-mobile":["Inter"]},fontSize:{"body-sm":["0.75rem",{"lineHeight":"1.125rem","fontWeight":"400"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.02em","fontWeight":"500"}],"label-md":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.01em","fontWeight":"500"}],"headline-lg":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["0.8125rem",{"lineHeight":"1.375rem","fontWeight":"400"}],"body-lg":["0.875rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"label-xs":["0.625rem",{"lineHeight":"0.75rem","letterSpacing":"0.04em","fontWeight":"600"}],"headline-sm":["1rem",{"lineHeight":"1.5rem","fontWeight":"500"}],"headline-lg-mobile":["1.375rem",{"lineHeight":"1.75rem","letterSpacing":"-0.015em","fontWeight":"600"}]}}}};</script></head><body class="bg-surface font-body-md text-on-surface antialiased select-none"><header class="fixed top-0 left-0 right-0 z-50 h-8 bg-surface-container-low flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs mr-space-md"><span class="w-2.5 h-2.5 rounded-full bg-error inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-surface-bright inline-block"></span><span class="w-2.5 h-2.5 rounded-full bg-tertiary-container inline-block"></span></div><div class="flex items-center gap-space-xs text-on-surface-variant font-label-xs uppercase tracking-wider"><span class="material-symbols-outlined text-[14px] text-primary">terminal</span><span class="font-label-sm text-on-surface font-medium">RelayForge</span><span class="text-outline">/</span><span class="text-on-surface-variant font-label-xs">auth-gateway</span></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs bg-surface-container px-space-md py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse inline-block"></span><span class="font-label-xs text-on-surface-variant tracking-normal uppercase">v2.4-sync:online</span></div><div class="w-5 h-5 rounded-full bg-surface-container-high flex items-center justify-center"><span class="material-symbols-outlined text-[12px] text-outline">lock</span></div></div></header><main class="w-full pt-8 min-h-screen bg-surface"><div class="flex flex-col w-full">
+<div class="w-full min-h-[calc(100vh-2rem)] flex flex-col xl:flex-row bg-[#1E1E1E] text-[#CCCCCC]">
+<!-- LEFT PANEL: Brand Architecture & Cross-Device Engineering Presentation -->
+<section class="w-full xl:w-1/2 p-6 lg:p-10 flex flex-col justify-between relative overflow-hidden bg-gradient-to-b from-[#1E1E1E] via-[#1A1A1A] to-[#141414] border-b xl:border-b-0 xl:border-r border-[#2D2D2D]">
+<!-- Background Ambient Grid Graphic -->
+<div class="absolute inset-0 opacity-[0.035] pointer-events-none" style="background-image: radial-gradient(#9fcaff 1px, transparent 1px); background-size: 24px 24px;"></div>
+<!-- Top Brand Strip -->
+<div class="relative z-10 flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-[#007ACC]/15 flex items-center justify-center border border-[#007ACC]/30 text-[#9fcaff] shadow-sm shadow-[#007ACC]/10">
+<span class="material-symbols-outlined text-[18px]">hub</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-white">RelayForge</span>
+<span class="font-body-sm text-body-sm text-[#858585]">IDE</span>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded text-[11px] font-body-sm bg-[#252526] text-[#4EC9B0] border border-[#3C3C3C] flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#4EC9B0] animate-pulse"></span>
+              v2.4.9-core
+            </span>
+</div>
+</div>
+<div>
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-[#252526] border border-[#333333] text-[11px] font-label-sm text-[#9fcaff] mb-3">
+<span class="material-symbols-outlined text-[14px]">sync_alt</span>
+            CONTINUOUS COMPANION FABRIC
+          </div>
+<h1 class="font-headline-lg text-headline-lg font-bold text-white tracking-tight leading-snug">
+            Your Code. Your AI. <br class="hidden sm:inline"/>
+<span class="text-transparent bg-clip-text bg-gradient-to-r from-[#9fcaff] via-[#61dac1] to-[#cfe5ff]">Anywhere.</span>
+</h1>
+<p class="font-label-md text-label-md text-[#858585] mt-2 max-w-xl">
+            Seamless AST-level state synchronization between local workstation, cloud inference proxies, and mobile field companion.
+          </p>
+</div>
+<!-- Architectural Value Proposition Block -->
+<div class="p-3.5 rounded bg-[#252526]/80 border border-[#333333] relative">
+<span class="material-symbols-outlined absolute top-3 right-3 text-[#3C3C3C] text-2xl select-none">format_quote</span>
+<p class="font-body-sm text-body-sm text-[#CCCCCC] italic pr-6">
+            “Continue your development workflow and active AI reasoning loops, even when your primary workstation is disconnected.”
+          </p>
+<div class="mt-2 flex items-center gap-2 text-[11px] font-label-xs text-[#858585]">
+<span class="w-1 h-1 rounded-full bg-[#007ACC]"></span>
+<span>RelayForge Mesh Subsystem • Specification Draft RFC-904</span>
+</div>
+</div>
+<!-- Live Visual Interactive Architecture Diagram -->
+<div class="p-4 rounded-md bg-[#181818] border border-[#2E2E2E] shadow-inner relative flex flex-col gap-4">
+<div class="flex items-center justify-between pb-2 border-b border-[#262626]">
+<div class="flex items-center gap-2 text-xs font-label-sm text-[#858585]">
+<span class="material-symbols-outlined text-[15px] text-[#4EC9B0]">device_hub</span>
+              SECURE FABRIC TOPOLOGY
+            </div>
+<div class="flex items-center gap-1.5 text-[10px] font-body-sm text-[#9fcaff] bg-[#007ACC]/10 px-2 py-0.5 rounded border border-[#007ACC]/25">
+<span>WSS TUNNEL ACTIVE</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#007ACC] animate-ping"></span>
+</div>
+</div>
+<!-- Nodes Connection Canvas Visual -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 relative py-2">
+<!-- Workstation Node -->
+<div class="bg-[#202021] border border-[#333333] p-3 rounded flex flex-col justify-between hover:border-[#007ACC]/60 transition-colors group">
+<div class="flex items-start justify-between">
+<span class="material-symbols-outlined text-[#9fcaff] text-lg">laptop_mac</span>
+<span class="text-[9px] font-body-sm text-[#4EC9B0] bg-[#4EC9B0]/10 px-1 py-0.5 rounded">ORIGIN</span>
+</div>
+<div class="mt-2">
+<div class="font-label-sm text-label-sm text-white font-medium group-hover:text-[#9fcaff]">Desktop Node</div>
+<div class="font-body-sm text-[11px] text-[#858585]">macOS Sonoma 14.4</div>
+<div class="font-body-sm text-[10px] text-[#007ACC] mt-1">Apple M3 Max • :9443</div>
+</div>
+</div>
+<!-- Central Relay Cloud Mesh Node -->
+<div class="bg-[#202021] border border-[#007ACC]/40 p-3 rounded flex flex-col justify-between relative shadow-sm shadow-[#007ACC]/10">
+<div class="flex items-start justify-between">
+<span class="material-symbols-outlined text-[#61dac1] text-lg">deployed_code</span>
+<span class="text-[9px] font-body-sm text-[#DCDCAA] bg-[#DCDCAA]/10 px-1 py-0.5 rounded">RELAY MESH</span>
+</div>
+<div class="mt-2">
+<div class="font-label-sm text-label-sm text-white font-medium">RelayHub Transit</div>
+<div class="font-body-sm text-[11px] text-[#858585]">SHA-256 Validated</div>
+<div class="font-body-sm text-[10px] text-[#4EC9B0] mt-1 flex items-center gap-1">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-[#4EC9B0]"></span>
+                  e2ee ast-pipeline
+                </div>
+</div>
+</div>
+<!-- Mobile Companion Node -->
+<div class="bg-[#202021] border border-[#333333] p-3 rounded flex flex-col justify-between hover:border-[#007ACC]/60 transition-colors group">
+<div class="flex items-start justify-between">
+<span class="material-symbols-outlined text-[#9fcaff] text-lg">smartphone</span>
+<span class="text-[9px] font-body-sm text-[#cfe5ff] bg-[#007ACC]/20 px-1 py-0.5 rounded">COMPANION</span>
+</div>
+<div class="mt-2">
+<div class="font-label-sm text-label-sm text-white font-medium group-hover:text-[#9fcaff]">Field Companion</div>
+<div class="font-body-sm text-[11px] text-[#858585]">iPhone 15 Pro • 5G</div>
+<div class="font-body-sm text-[10px] text-[#858585] mt-1">Sync Latency: ~14ms</div>
+</div>
+</div>
+</div>
+<!-- Real-time Sync Telemetry Pipeline Details -->
+<div class="bg-[#141414] p-2.5 rounded font-body-sm text-[11px] flex flex-col gap-1 border border-[#242424]">
+<div class="flex items-center justify-between text-[#858585]">
+<span class="flex items-center gap-1.5 text-white">
+<span class="material-symbols-outlined text-[13px] text-[#007ACC]">terminal</span>
+                mesh_daemon.stream
+              </span>
+<span class="text-[#DCDCAA]">commit c8f10b7</span>
+</div>
+<div class="text-[#858585] truncate">
+<span class="text-[#4EC9B0]">&gt; [OK]</span> Dispatched 3 AST micro-diffs • Delta buffer: 1.4 KB • Zero working tree loss
+            </div>
+</div>
+<!-- Badges Pill Array -->
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="px-2 py-0.5 rounded text-[10px] font-body-sm bg-[#222222] border border-[#333333] text-[#CCCCCC] flex items-center gap-1">
+<span class="material-symbols-outlined text-[11px] text-[#4EC9B0]">lock</span>
+              Zero-Knowledge E2EE
+            </span>
+<span class="px-2 py-0.5 rounded text-[10px] font-body-sm bg-[#222222] border border-[#333333] text-[#CCCCCC] flex items-center gap-1">
+<span class="material-symbols-outlined text-[11px] text-[#9fcaff]">alt_route</span>
+              P2P WebRTC Fallback
+            </span>
+<span class="px-2 py-0.5 rounded text-[10px] font-body-sm bg-[#222222] border border-[#333333] text-[#CCCCCC] flex items-center gap-1">
+<span class="material-symbols-outlined text-[11px] text-[#DCDCAA]">verified_user</span>
+              Local-First Invariant
+            </span>
+</div>
+</div>
+</div>
+<!-- Bottom Tech Stack Telemetry Indicators -->
+<div class="relative z-10 pt-6 mt-6 border-t border-[#2A2A2A] flex flex-wrap items-center justify-between gap-3 text-xs font-body-sm text-[#858585]">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-[#4EC9B0]"></span>
+<span>AST Engine: <strong class="text-white font-normal">Active (Tree-Sitter v0.22)</strong></span>
+</div>
+<div class="flex items-center gap-3">
+<span class="hover:text-white transition-colors">GitHub OAuth v2</span>
+<span>•</span>
+<span class="hover:text-white transition-colors">SOC2 Type II</span>
+<span>•</span>
+<span class="text-[#007ACC]">TLS 1.3 Strict</span>
+</div>
+</div>
+</section>
+<!-- RIGHT PANEL: Interactive Multi-State Authentication Card -->
+<section class="w-full xl:w-1/2 p-4 sm:p-8 lg:p-12 flex flex-col justify-center items-center bg-[#181818] relative">
+<!-- Interactive State Switcher Mini-Toolbar -->
+<div class="w-full max-w-lg mb-4 flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] font-label-xs text-[#858585]">
+<span class="uppercase tracking-wider flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-[#9fcaff]">developer_mode</span>
+            UI State Emulator
+          </span>
+<span class="font-body-sm text-[10px] text-[#858585]">Interactive Evaluation Mode</span>
+</div>
+<!-- Tab selector pills -->
+<div class="grid grid-cols-3 sm:grid-cols-7 gap-1 p-1 bg-[#202021] border border-[#333333] rounded text-center text-[10px] font-label-sm select-none">
+<button class="state-tab py-1 px-1.5 rounded transition-all bg-[#007ACC] text-white font-medium" id="btn-tab-default" onclick="switchState('default')" type="button">Default</button>
+<button class="state-tab py-1 px-1.5 rounded transition-all text-[#858585] hover:text-white hover:bg-[#2A2D2E]" id="btn-tab-error" onclick="switchState('error')" type="button">Error</button>
+<button class="state-tab py-1 px-1.5 rounded transition-all text-[#858585] hover:text-white hover:bg-[#2A2D2E]" id="btn-tab-loading" onclick="switchState('loading')" type="button">Loading</button>
+<button class="state-tab py-1 px-1.5 rounded transition-all text-[#858585] hover:text-white hover:bg-[#2A2D2E]" id="btn-tab-success" onclick="switchState('success')" type="button">Success</button>
+<button class="state-tab py-1 px-1.5 rounded transition-all text-[#858585] hover:text-white hover:bg-[#2A2D2E]" id="btn-tab-github" onclick="switchState('github')" type="button">GitHub</button>
+<button class="state-tab py-1 px-1.5 rounded transition-all text-[#858585] hover:text-white hover:bg-[#2A2D2E]" id="btn-tab-register" onclick="switchState('register')" type="button">Register</button>
+<button class="state-tab py-1 px-1.5 rounded transition-all text-[#858585] hover:text-white hover:bg-[#2A2D2E]" id="btn-tab-forgot" onclick="switchState('forgot')" type="button">Forgot</button>
+</div>
+</div>
+<!-- Core Authentication Card Container -->
+<div class="w-full max-w-lg bg-[#252526] border border-[#3C3C3C] rounded-md shadow-2xl p-6 sm:p-8 relative min-h-[560px] flex flex-col justify-between">
+<!-- CARD HEADER BAR WITH SYSTEM SYMBOLS -->
+<div class="flex items-center justify-between pb-4 border-b border-[#333333] mb-5">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-[#3C3C3C]"></span>
+<span class="text-xs font-body-sm text-[#858585]">auth-daemon : 0.0.0.0:9443</span>
+</div>
+<div class="flex items-center gap-2 text-[#858585]">
+<span class="text-[11px] font-body-sm bg-[#1E1E1E] px-2 py-0.5 rounded border border-[#333333]">US-EAST</span>
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+</div>
+</div>
+<!-- =================== 1. DEFAULT SIGN IN STATE =================== -->
+<div class="auth-view flex-1 flex flex-col justify-between" id="view-default">
+<div>
+<div class="mb-5">
+<h2 class="text-lg font-headline-md font-semibold text-white tracking-tight">Welcome back</h2>
+<p class="text-xs font-label-md text-[#858585] mt-1">Sign in to initialize your RelayForge session and cloud daemon.</p>
+</div>
+<!-- GitHub Primary SSO Button -->
+<button class="w-full bg-[#1F1F1F] hover:bg-[#2D2D2D] active:bg-[#181818] border border-[#3C3C3C] text-white py-2.5 px-4 rounded text-xs font-label-md font-medium flex items-center justify-between transition-colors shadow-sm mb-4 group" onclick="switchState('github')" type="button">
+<div class="flex items-center gap-2.5">
+<!-- GitHub SVG Icon -->
+<svg class="w-4 h-4 fill-current text-white" viewbox="0 0 24 24">
+<path clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" fill-rule="evenodd"></path>
+</svg>
+<span>Continue with GitHub</span>
+</div>
+<span class="font-body-sm text-[11px] text-[#858585] bg-[#2A2A2A] px-1.5 py-0.5 rounded border border-[#3A3A3A] group-hover:text-white">⌘G</span>
+</button>
+<!-- Divider -->
+<div class="relative flex py-2 items-center mb-4">
+<div class="flex-grow border-t border-[#333333]"></div>
+<span class="flex-shrink mx-3 text-[10px] font-label-xs text-[#858585] uppercase tracking-wider">OR CONTINUE WITH EMAIL</span>
+<div class="flex-grow border-t border-[#333333]"></div>
+</div>
+<!-- Email & Password Inputs -->
+<form class="flex flex-col gap-3.5" onsubmit="event.preventDefault(); simulateSignIn();">
+<div>
+<label class="block text-xs font-label-sm text-[#CCCCCC] mb-1.5">Work Email</label>
+<div class="relative">
+<input class="w-full bg-[#1F1F1F] border border-[#3C3C3C] focus:border-[#007ACC] focus:ring-0 focus:outline-none rounded px-3 py-2 text-xs font-body-sm text-[#CCCCCC] placeholder-[#6E7681] transition-colors" id="input-default-email" placeholder="developer@company.com" required="" type="email" value="julian@relayforge.dev"/>
+<span class="material-symbols-outlined absolute right-2.5 top-2 text-[#858585] text-base pointer-events-none">mail</span>
+</div>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1.5">
+<label class="block text-xs font-label-sm text-[#CCCCCC]">Master Password</label>
+<button class="text-[11px] font-label-sm text-[#007ACC] hover:underline" onclick="switchState('forgot')" type="button">Forgot password?</button>
+</div>
+<div class="relative">
+<input class="w-full bg-[#1F1F1F] border border-[#3C3C3C] focus:border-[#007ACC] focus:ring-0 focus:outline-none rounded px-3 py-2 text-xs font-body-sm text-[#CCCCCC] placeholder-[#6E7681] transition-colors" id="input-default-pwd" placeholder="••••••••••••" required="" type="password" value="SuperSecureToken#2024!"/>
+<button class="absolute right-2.5 top-2 text-[#858585] hover:text-[#CCCCCC] focus:outline-none" onclick="togglePasswordVisibility('input-default-pwd', this)" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+</div>
+</div>
+<!-- Remember Me & Preferences -->
+<div class="flex items-center justify-between pt-1">
+<label class="flex items-center gap-2 cursor-pointer select-none">
+<input checked="" class="w-3.5 h-3.5 rounded bg-[#1F1F1F] border border-[#3C3C3C] text-[#007ACC] focus:ring-0 focus:ring-offset-0 cursor-pointer accent-[#007ACC]" type="checkbox"/>
+<span class="text-xs font-label-sm text-[#858585]">Remember this device for 30 days</span>
+</label>
+</div>
+<!-- Submit Button -->
+<button class="mt-2 w-full bg-[#007ACC] hover:bg-[#0E639C] active:bg-[#005999] text-white py-2 px-4 rounded text-xs font-label-md font-medium flex items-center justify-center gap-2 transition-colors shadow-sm" type="submit">
+<span>Sign In to RelayForge</span>
+<span class="material-symbols-outlined text-[15px]">arrow_forward</span>
+</button>
+</form>
+</div>
+<div class="pt-5 mt-4 border-t border-[#333333] flex flex-col gap-2 text-center">
+<p class="text-xs font-label-sm text-[#858585]">
+              Don't have an account? 
+              <button class="text-[#007ACC] hover:underline font-medium ml-1" onclick="switchState('register')" type="button">Create an account</button>
+</p>
+<p class="text-[10px] font-label-xs text-[#555555]">
+              By signing in, you agree to the <a class="hover:underline text-[#777777]" href="#">Terms of Service</a> • <a class="hover:underline text-[#777777]" href="#">Privacy Policy</a>
+</p>
+</div>
+</div>
+<!-- =================== 2. INVALID / ERROR STATE =================== -->
+<div class="auth-view hidden flex-1 flex flex-col justify-between" id="view-error">
+<div>
+<div class="mb-4">
+<h2 class="text-lg font-headline-md font-semibold text-white tracking-tight">Authentication Check</h2>
+<p class="text-xs font-label-md text-[#858585] mt-1">Credentials verification failed on endpoint auth-east-1.</p>
+</div>
+<!-- Terminal Error Callout Box -->
+<div class="p-3 bg-[#93000a]/20 border border-[#F14C4C]/40 rounded mb-4 text-xs font-body-sm text-[#ffdad6] flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[#F14C4C] text-[18px] mt-0.5">error</span>
+<div>
+<strong class="text-white font-medium block">ERR_AUTH_INVALID_TOKEN_OR_HASH</strong>
+<span class="text-[11px] text-[#ffdad6]/80">Authentication rejected: Hash verification mismatch on password challenge.</span>
+</div>
+</div>
+<form class="flex flex-col gap-3.5" onsubmit="event.preventDefault(); switchState('loading');">
+<div>
+<label class="block text-xs font-label-sm text-[#CCCCCC] mb-1.5">Work Email</label>
+<input class="w-full bg-[#1F1F1F] border border-[#F14C4C] focus:border-[#F14C4C] focus:outline-none rounded px-3 py-2 text-xs font-body-sm text-[#CCCCCC]" type="email" value="alexander.dev@relayforge.internal"/>
+<span class="text-[11px] font-label-xs text-[#F14C4C] mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                  Account not found or flagged for directory reset
+                </span>
+</div>
+<div>
+<label class="block text-xs font-label-sm text-[#CCCCCC] mb-1.5">Master Password</label>
+<div class="relative">
+<input class="w-full bg-[#1F1F1F] border border-[#F14C4C] focus:border-[#F14C4C] focus:outline-none rounded px-3 py-2 text-xs font-body-sm text-[#CCCCCC]" id="input-error-pwd" type="password" value="IncorrectPass123!"/>
+<button class="absolute right-2.5 top-2 text-[#858585] hover:text-[#CCCCCC]" onclick="togglePasswordVisibility('input-error-pwd', this)" type="button">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+</div>
+<div class="flex items-center justify-between text-[11px] font-label-xs text-[#F14C4C] mt-1">
+<span>Password mismatch. 2 attempts remaining before rate-limit.</span>
+<button class="text-[#007ACC] hover:underline" onclick="switchState('forgot')" type="button">Reset Token</button>
+</div>
+</div>
+<div class="pt-2">
+<button class="w-full bg-[#007ACC] hover:bg-[#0E639C] text-white py-2 px-4 rounded text-xs font-label-md font-medium flex items-center justify-center gap-2" type="submit">
+<span>Retry Authentication</span>
+<span class="material-symbols-outlined text-[15px]">refresh</span>
+</button>
+</div>
+</form>
+</div>
+<div class="pt-4 border-t border-[#333333] text-center">
+<button class="text-xs font-label-sm text-[#007ACC] hover:underline flex items-center justify-center gap-1 mx-auto" onclick="switchState('default')" type="button">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+              Back to regular sign-in
+            </button>
+</div>
+</div>
+<!-- =================== 3. LOADING / AUTHENTICATING STATE =================== -->
+<div class="auth-view hidden flex-1 flex flex-col justify-between" id="view-loading">
+<div class="py-4">
+<div class="text-center mb-6">
+<div class="w-12 h-12 rounded-full border-2 border-[#007ACC] border-t-transparent animate-spin mx-auto mb-3"></div>
+<h2 class="text-base font-headline-sm font-semibold text-white">Verifying Credentials</h2>
+<p class="text-xs font-label-md text-[#858585] mt-1">Establishing zero-trust mutual TLS tunnel with relay fabric...</p>
+</div>
+<!-- VS Code Progress Bar Style -->
+<div class="w-full bg-[#1E1E1E] h-1.5 rounded-full overflow-hidden mb-5">
+<div class="bg-[#007ACC] h-full w-2/3 animate-pulse"></div>
+</div>
+<!-- Terminal Reasoning Logs -->
+<div class="bg-[#141414] border border-[#2B2B2B] rounded p-3 font-body-sm text-[11px] text-[#858585] flex flex-col gap-1.5">
+<div class="text-[#9fcaff] flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-[#4EC9B0]">check_circle</span>
+<span>[1/3] Workstation certificate resolved (M3 Max #0044)</span>
+</div>
+<div class="text-[#DCDCAA] flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-[#DCDCAA] animate-spin">sync</span>
+<span>[2/3] Exchange diff hashes with relay.forge.internal... 240ms</span>
+</div>
+<div class="text-[#555555] flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">radio_button_unchecked</span>
+<span>[3/3] Pull Companion app active WebSocket sessions</span>
+</div>
+</div>
+<div class="mt-6">
+<button class="w-full bg-[#007ACC]/50 cursor-not-allowed text-white/80 py-2.5 px-4 rounded text-xs font-label-md flex items-center justify-center gap-2" disabled="">
+<span class="material-symbols-outlined text-[16px] animate-spin">refresh</span>
+<span>Signing into RelayForge...</span>
+</button>
+</div>
+</div>
+<div class="pt-4 border-t border-[#333333] text-center">
+<button class="text-xs font-label-sm text-[#858585] hover:text-white" onclick="switchState('default')" type="button">Cancel Handshake</button>
+</div>
+</div>
+<!-- =================== 4. SUCCESSFUL AUTHENTICATION STATE =================== -->
+<div class="auth-view hidden flex-1 flex flex-col justify-between" id="view-success">
+<div class="py-2">
+<!-- Green Banner -->
+<div class="p-3.5 bg-[#4EC9B0]/10 border border-[#4EC9B0]/40 rounded mb-5 flex items-start gap-3">
+<div class="w-6 h-6 rounded-full bg-[#4EC9B0]/20 flex items-center justify-center text-[#4EC9B0] shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div>
+<h3 class="text-xs font-label-md font-semibold text-[#4EC9B0]">Authentication Verified</h3>
+<p class="text-[11px] font-body-sm text-[#CCCCCC] mt-0.5">Handing off state token to RelayForge Desktop IDE daemon...</p>
+</div>
+</div>
+<!-- Connected User Card -->
+<div class="bg-[#1E1E1E] border border-[#333333] rounded p-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-[#007ACC]/30 text-[#9fcaff] flex items-center justify-center font-bold font-body-sm border border-[#007ACC]/50">
+                  JR
+                </div>
+<div class="overflow-hidden">
+<div class="text-xs font-label-md font-medium text-white flex items-center gap-2">
+                    Julian Reynolds
+                    <span class="px-1.5 py-0.5 rounded text-[9px] font-body-sm bg-[#4EC9B0]/15 text-[#4EC9B0] border border-[#4EC9B0]/30">ADMIN</span>
+</div>
+<div class="text-[11px] font-body-sm text-[#858585] truncate">julian@relayforge.dev</div>
+</div>
+</div>
+<div class="mt-3 pt-3 border-t border-[#2B2B2B] grid grid-cols-2 gap-2 text-[10px] font-body-sm">
+<div class="text-[#858585]">Active Device: <span class="text-white">MacBook Pro 16"</span></div>
+<div class="text-[#858585]">Role: <span class="text-[#4EC9B0]">Core Maintainer</span></div>
+<div class="text-[#858585]">Session Duration: <span class="text-white">30 Days</span></div>
+<div class="text-[#858585]">Sync Ring: <span class="text-[#9fcaff]">Encrypted Mesh</span></div>
+</div>
+</div>
+<!-- Countdown Bar & Button -->
+<div class="flex flex-col gap-2">
+<div class="flex justify-between text-[11px] font-body-sm text-[#858585]">
+<span>Redirecting to primary workspace...</span>
+<span class="text-[#4EC9B0] font-medium" id="redirect-timer">2s</span>
+</div>
+<button class="w-full bg-[#007ACC] hover:bg-[#0E639C] text-white py-2 px-4 rounded text-xs font-label-md font-medium flex items-center justify-center gap-2 shadow-sm" onclick="alert('Workspace Launched: Session #RF-9443')" type="button">
+<span>Launch Workspace Now (Enter)</span>
+<span class="material-symbols-outlined text-[15px]">rocket_launch</span>
+</button>
+</div>
+</div>
+<div class="pt-4 border-t border-[#333333] text-center">
+<button class="text-xs font-label-sm text-[#858585] hover:text-white" onclick="switchState('default')" type="button">Switch Profile</button>
+</div>
+</div>
+<!-- =================== 5. GITHUB OAUTH STATE =================== -->
+<div class="auth-view hidden flex-1 flex flex-col justify-between" id="view-github">
+<div>
+<div class="flex items-center justify-center gap-4 py-2 mb-4">
+<!-- GitHub Badge -->
+<div class="w-12 h-12 rounded-full bg-[#1A1A1A] border border-[#3C3C3C] flex items-center justify-center text-white">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path></svg>
+</div>
+<!-- Synced Links -->
+<div class="flex items-center text-[#858585]">
+<span class="w-6 border-t border-dashed border-[#858585]"></span>
+<span class="material-symbols-outlined text-[18px] text-[#007ACC] px-1">sync_alt</span>
+<span class="w-6 border-t border-dashed border-[#858585]"></span>
+</div>
+<!-- RelayForge Badge -->
+<div class="w-12 h-12 rounded-full bg-[#007ACC]/20 border border-[#007ACC]/50 flex items-center justify-center text-[#9fcaff]">
+<span class="material-symbols-outlined text-[24px]">hub</span>
+</div>
+</div>
+<div class="text-center mb-4">
+<h2 class="text-sm font-headline-sm font-semibold text-white">Authorize RelayForge Desktop IDE</h2>
+<p class="text-xs font-label-md text-[#858585] mt-1">Requested by <span class="text-white font-medium">relayforge-org</span></p>
+</div>
+<!-- Scope Permissions Requested -->
+<div class="bg-[#1E1E1E] border border-[#333333] rounded p-3 mb-4 text-xs font-label-sm flex flex-col gap-2">
+<div class="text-[11px] text-[#858585] uppercase tracking-wider font-semibold">Permissions Requested:</div>
+<div class="flex items-start gap-2 text-[#CCCCCC]">
+<span class="material-symbols-outlined text-[16px] text-[#4EC9B0] mt-0.5">check_circle</span>
+<div>
+<strong class="text-white font-body-sm">repo</strong>
+<div class="text-[11px] text-[#858585]">Full control of private repositories to push AI diffs &amp; branches</div>
+</div>
+</div>
+<div class="flex items-start gap-2 text-[#CCCCCC]">
+<span class="material-symbols-outlined text-[16px] text-[#4EC9B0] mt-0.5">check_circle</span>
+<div>
+<strong class="text-white font-body-sm">workflow</strong>
+<div class="text-[11px] text-[#858585]">Trigger and monitor GitHub Actions CI pipelines</div>
+</div>
+</div>
+<div class="flex items-start gap-2 text-[#CCCCCC]">
+<span class="material-symbols-outlined text-[16px] text-[#4EC9B0] mt-0.5">check_circle</span>
+<div>
+<strong class="text-white font-body-sm">read:user &amp; user:email</strong>
+<div class="text-[11px] text-[#858585]">View profile handle and public email for commit signatures</div>
+</div>
+</div>
+</div>
+<!-- OAuth Action Buttons -->
+<div class="flex flex-col gap-2">
+<button class="w-full bg-[#238636] hover:bg-[#2ea043] text-white py-2 px-4 rounded text-xs font-label-md font-medium transition-colors" onclick="switchState('success')" type="button">
+                Authorize relayforge-org
+              </button>
+<button class="w-full bg-transparent hover:bg-[#2A2D2E] text-[#858585] hover:text-white py-2 px-4 rounded text-xs font-label-md border border-[#3C3C3C] transition-colors" onclick="switchState('default')" type="button">
+                Cancel
+              </button>
+</div>
+</div>
+<div class="pt-3 border-t border-[#333333] text-center text-[10px] font-label-xs text-[#666666]">
+            Authorizing will redirect to: <span class="font-body-sm">vscode://relayforge.auth-callback</span>
+</div>
+</div>
+<!-- =================== 6. REGISTRATION / SIGN UP STATE =================== -->
+<div class="auth-view hidden flex-1 flex flex-col justify-between" id="view-register">
+<div>
+<div class="mb-3">
+<h2 class="text-lg font-headline-md font-semibold text-white tracking-tight">Create your account</h2>
+<p class="text-xs font-label-md text-[#858585]">Start synchronizing code and AI agents across devices.</p>
+</div>
+<form class="flex flex-col gap-2.5" onsubmit="event.preventDefault(); switchState('success');">
+<div>
+<label class="block text-[11px] font-label-sm text-[#CCCCCC] mb-1">Full Name</label>
+<input class="w-full bg-[#1F1F1F] border border-[#3C3C3C] focus:border-[#007ACC] focus:outline-none rounded px-2.5 py-1.5 text-xs font-body-sm text-[#CCCCCC]" placeholder="Julian Reynolds" required="" type="text"/>
+</div>
+<div>
+<label class="block text-[11px] font-label-sm text-[#CCCCCC] mb-1">Work Email</label>
+<input class="w-full bg-[#1F1F1F] border border-[#3C3C3C] focus:border-[#007ACC] focus:outline-none rounded px-2.5 py-1.5 text-xs font-body-sm text-[#CCCCCC]" placeholder="julian@relayforge.dev" required="" type="email"/>
+</div>
+<div>
+<label class="block text-[11px] font-label-sm text-[#CCCCCC] mb-1">Master Password</label>
+<div class="relative">
+<input class="w-full bg-[#1F1F1F] border border-[#3C3C3C] focus:border-[#007ACC] focus:outline-none rounded px-2.5 py-1.5 text-xs font-body-sm text-[#CCCCCC]" id="input-reg-pwd" oninput="checkStrength(this.value)" required="" type="password" value="v9$DeltaK88_Mesh!"/>
+<button class="absolute right-2 top-1.5 text-[#858585]" onclick="togglePasswordVisibility('input-reg-pwd', this)" type="button">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+</button>
+</div>
+<!-- Strength indicator -->
+<div class="flex items-center gap-1.5 mt-1.5">
+<div class="h-1 flex-1 rounded-full bg-[#4EC9B0]"></div>
+<div class="h-1 flex-1 rounded-full bg-[#4EC9B0]"></div>
+<div class="h-1 flex-1 rounded-full bg-[#4EC9B0]"></div>
+<div class="h-1 flex-1 rounded-full bg-[#4EC9B0]"></div>
+<span class="text-[10px] font-body-sm text-[#4EC9B0] shrink-0 ml-1">Strong • Entropy OK</span>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-label-sm text-[#CCCCCC] mb-1">Confirm Password</label>
+<input class="w-full bg-[#1F1F1F] border border-[#3C3C3C] focus:border-[#007ACC] focus:outline-none rounded px-2.5 py-1.5 text-xs font-body-sm text-[#CCCCCC]" required="" type="password" value="v9$DeltaK88_Mesh!"/>
+</div>
+<div class="flex items-start gap-2 pt-1">
+<input checked="" class="mt-0.5 w-3.5 h-3.5 rounded bg-[#1F1F1F] border border-[#3C3C3C] text-[#007ACC] accent-[#007ACC]" required="" type="checkbox"/>
+<span class="text-[11px] font-label-xs text-[#858585]">Agree to Developer Terms &amp; Early Access to Mobile Companion Mesh</span>
+</div>
+<button class="mt-1 w-full bg-[#007ACC] hover:bg-[#0E639C] text-white py-2 px-4 rounded text-xs font-label-md font-medium transition-colors" type="submit">
+                Create Developer Account
+              </button>
+</form>
+</div>
+<div class="pt-3 border-t border-[#333333] text-center">
+<span class="text-xs font-label-sm text-[#858585]">Already registered?</span>
+<button class="text-xs font-label-sm text-[#007ACC] hover:underline ml-1" onclick="switchState('default')" type="button">Sign in</button>
+</div>
+</div>
+<!-- =================== 7. FORGOT PASSWORD STATE =================== -->
+<div class="auth-view hidden flex-1 flex flex-col justify-between" id="view-forgot">
+<div>
+<div class="mb-5">
+<h2 class="text-lg font-headline-md font-semibold text-white tracking-tight">Reset your password</h2>
+<p class="text-xs font-label-md text-[#858585] mt-1">Enter your work email. We will send a cryptographic recovery token and CLI magic link.</p>
+</div>
+<div id="forgot-form-container">
+<form class="flex flex-col gap-4" onsubmit="event.preventDefault(); showResetSentNotification();">
+<div>
+<label class="block text-xs font-label-sm text-[#CCCCCC] mb-1.5">Registered Email</label>
+<div class="relative">
+<input class="w-full bg-[#1F1F1F] border border-[#3C3C3C] focus:border-[#007ACC] focus:outline-none rounded px-3 py-2 text-xs font-body-sm text-[#CCCCCC]" id="input-forgot-email" placeholder="developer@company.com" required="" type="email" value="julian@relayforge.dev"/>
+<span class="material-symbols-outlined absolute right-2.5 top-2 text-[#858585] text-base">outgoing_mail</span>
+</div>
+</div>
+<div class="p-3 bg-[#202021] border border-[#333333] rounded text-[11px] font-body-sm text-[#858585]">
+<div class="text-white font-medium mb-1 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-[#007ACC]">terminal</span>
+                    CLI Recovery Option
+                  </div>
+<span>Run: <code class="text-[#9fcaff] bg-[#141414] px-1 py-0.5 rounded">relayforge auth recover --interactive</code></span>
+</div>
+<button class="w-full bg-[#007ACC] hover:bg-[#0E639C] text-white py-2 px-4 rounded text-xs font-label-md font-medium transition-colors" type="submit">
+                  Send Cryptographic Reset Link
+                </button>
+</form>
+</div>
+<!-- Confirmation message state -->
+<div class="hidden p-4 bg-[#4EC9B0]/10 border border-[#4EC9B0]/30 rounded text-center" id="forgot-success-msg">
+<span class="material-symbols-outlined text-[#4EC9B0] text-3xl mb-2">mark_email_read</span>
+<h4 class="text-xs font-label-md text-white font-medium">Recovery Link Dispatched</h4>
+<p class="text-[11px] font-body-sm text-[#CCCCCC] mt-1">If an active developer account exists for <span class="text-[#9fcaff]">julian@relayforge.dev</span>, you will receive instructions within 30 seconds.</p>
+</div>
+</div>
+<div class="pt-4 border-t border-[#333333] text-center">
+<button class="text-xs font-label-sm text-[#007ACC] hover:underline flex items-center justify-center gap-1 mx-auto" onclick="switchState('default')" type="button">
+<span class="material-symbols-outlined text-[14px]">arrow_back</span>
+              Back to sign in
+            </button>
+</div>
+</div>
+</div>
+<!-- Quick Shortcuts Bar Underneath Card -->
+<div class="w-full max-w-lg mt-3 flex items-center justify-between text-[11px] font-body-sm text-[#858585] px-1">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-[#4EC9B0]"></span>
+          Mesh Relay Status: Normal
+        </span>
+<div class="flex items-center gap-3">
+<span class="hover:text-white cursor-pointer" onclick="switchState('github')">OAuth Status</span>
+<span>•</span>
+<span class="hover:text-white cursor-pointer" onclick="switchState('register')">Register Node</span>
+</div>
+</div>
+</section>
+</div>
+<!-- FLOATING SYNC STATUS PILL (DESIGN GUIDELINE MANDATE) -->
+<div class="fixed bottom-4 right-4 z-40 bg-[#252526] border border-[#007ACC] px-3 py-1.5 rounded-full flex items-center gap-2 shadow-lg select-none">
+<span class="w-2 h-2 rounded-full bg-[#4EC9B0] animate-ping"></span>
+<span class="text-[11px] font-label-sm text-[#CCCCCC] flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-[#4EC9B0]">phonelink_ring</span>
+      Companion WebSocket: Synced (iOS 17.5)
+    </span>
+</div>
+</div>
+<!-- CLIENT INTERACTIVITY JAVASCRIPT -->
+<script>
+  function switchState(stateName) {
+    // Hide all views
+    const views = document.querySelectorAll('.auth-view');
+    views.forEach(v => v.classList.add('hidden'));
+
+    // Reset tabs appearance
+    const tabs = document.querySelectorAll('.state-tab');
+    tabs.forEach(t => {
+      t.classList.remove('bg-[#007ACC]', 'text-white', 'font-medium');
+      t.classList.add('text-[#858585]');
+    });
+
+    // Show selected view
+    const targetView = document.getElementById('view-' + stateName);
+    if (targetView) {
+      targetView.classList.remove('hidden');
+    }
+
+    // Highlight selected tab
+    const targetTab = document.getElementById('btn-tab-' + stateName);
+    if (targetTab) {
+      targetTab.classList.add('bg-[#007ACC]', 'text-white', 'font-medium');
+      targetTab.classList.remove('text-[#858585]');
+    }
+
+    // Reset forgot password sub-views if re-entering
+    if (stateName === 'forgot') {
+      const formEl = document.getElementById('forgot-form-container');
+      const msgEl = document.getElementById('forgot-success-msg');
+      if (formEl && msgEl) {
+        formEl.classList.remove('hidden');
+        msgEl.classList.add('hidden');
+      }
+    }
+  }
+
+  function togglePasswordVisibility(inputId, btn) {
+    const input = document.getElementById(inputId);
+    const icon = btn.querySelector('.material-symbols-outlined');
+    if (!input || !icon) return;
+
+    if (input.type === 'password') {
+      input.type = 'text';
+      icon.textContent = 'visibility_off';
+    } else {
+      input.type = 'password';
+      icon.textContent = 'visibility';
+    }
+  }
+
+  function simulateSignIn() {
+    switchState('loading');
+    setTimeout(() => {
+      switchState('success');
+    }, 1200);
+  }
+
+  function showResetSentNotification() {
+    const formEl = document.getElementById('forgot-form-container');
+    const msgEl = document.getElementById('forgot-success-msg');
+    if (formEl && msgEl) {
+      formEl.classList.add('hidden');
+      msgEl.classList.remove('hidden');
+    }
+  }
+
+  function checkStrength(val) {
+    // dynamic visual responsiveness hook
+  }
+</script></main></body></html>

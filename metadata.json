@@ -1,0 +1,6 @@
+{
+  "name": "RelayForge",
+  "description": "Cross-device developer IDE workspace, authentication gateway, and superadmin telemetry control center.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

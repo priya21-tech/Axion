@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"primary-fixed-dim":"#9fcaff","on-primary":"#003258","surface-container-high":"#2a2a2a","on-error-container":"#ffdad6","tertiary-fixed-dim":"#61dac1","secondary-fixed-dim":"#99cbff","on-background":"#e5e2e1","surface-tint":"#9fcaff","secondary-fixed":"#cfe5ff","inverse-on-surface":"#303030","outline-variant":"#404751","surface-bright":"#393939","on-tertiary":"#00382e","on-tertiary-fixed-variant":"#005144","on-surface-variant":"#c0c7d3","surface-container-lowest":"#0e0e0e","inverse-surface":"#e5e2e1","on-secondary-container":"#aed5ff","error":"#ffb4ab","primary-fixed":"#d1e4ff","inverse-primary":"#0061a4","on-primary-fixed":"#001d36","on-secondary-fixed-variant":"#004a78","on-tertiary-container":"#ffffff","on-error":"#690005","surface":"#131313","surface-container-highest":"#353535","on-primary-container":"#ffffff","secondary-container":"#005d96","background":"#131313","tertiary-fixed":"#80f7dc","tertiary-container":"#008672","surface-container-low":"#1b1b1c","on-tertiary-fixed":"#00201a","error-container":"#93000a","on-secondary-fixed":"#001d34","tertiary":"#61dac1","on-primary-fixed-variant":"#00497d","surface-variant":"#353535","primary":"#9fcaff","on-secondary":"#003355","primary-container":"#007acc","secondary":"#99cbff","outline":"#8a919d","surface-dim":"#131313","surface-container":"#202020","on-surface":"#e5e2e1"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-xs":"0.125rem","gutter-desktop":"0.75rem","space-lg":"0.75rem","space-sm":"0.25rem","space-md":"0.5rem","gutter":"0.5rem","space-xl":"1rem","margin":"0.5rem","margin-desktop":"0.75rem"},"fontFamily":{"label-xs":["Inter"],"body-sm":["JetBrains Mono"],"headline-lg":["Inter"],"headline-md":["Inter"],"body-md":["JetBrains Mono"],"headline-lg-mobile":["Inter"],"body-lg":["JetBrains Mono"],"label-md":["Inter"],"label-sm":["Inter"],"headline-sm":["Inter"]},"fontSize":{"label-xs":["0.625rem",{"lineHeight":"0.75rem","letterSpacing":"0.04em","fontWeight":"600"}],"body-sm":["0.75rem",{"lineHeight":"1.125rem","fontWeight":"400"}],"headline-lg":["1.75rem",{"lineHeight":"2.25rem","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-md":["1.25rem",{"lineHeight":"1.75rem","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["0.8125rem",{"lineHeight":"1.375rem","fontWeight":"400"}],"headline-lg-mobile":["1.375rem",{"lineHeight":"1.75rem","letterSpacing":"-0.015em","fontWeight":"600"}],"body-lg":["0.875rem",{"lineHeight":"1.5rem","fontWeight":"400"}],"label-md":["0.75rem",{"lineHeight":"1rem","letterSpacing":"0.01em","fontWeight":"500"}],"label-sm":["0.6875rem",{"lineHeight":"0.875rem","letterSpacing":"0.02em","fontWeight":"500"}],"headline-sm":["1rem",{"lineHeight":"1.5rem","fontWeight":"500"}]}}}};</script></head><body class="bg-surface font-body-sm text-on-surface antialiased select-none"><header class="fixed top-0 left-0 right-0 h-10 bg-surface-container-low z-50 flex items-center justify-between px-gutter border-b border-outline-variant/30 select-none"><div class="flex items-center gap-space-md shrink-0"><div class="flex items-center gap-space-xs pr-space-sm"><div class="w-3 h-3 rounded-full bg-error/80 hover:bg-error transition-colors"></div><div class="w-3 h-3 rounded-full bg-tertiary-fixed/80 hover:bg-tertiary-fixed transition-colors"></div><div class="w-3 h-3 rounded-full bg-tertiary/80 hover:bg-tertiary transition-colors"></div></div><div class="flex items-center gap-space-sm border-r border-outline-variant/30 pr-space-md"><img alt="RelayForge Logo" class="h-5 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrBlRW1fkXmb4-jDDzTUlFsP3NARf4M4PilJg1nOnKinAtJUZiwwnhmNw_EgGXmdWMt7ZnHSq8denk_5aWowKn1Cg_8fsnL6GzzkgigOglQTb51WJF07zbPVmOTbZ9D8NLHTwfAzX2JeT74trkYN5sz0y_ZhzUN4FqvzQX_wI9OBzS2vW4C5eu-1M2KBouuaNQk0vhK4oXyIuDuqdXEaIvK6hXo5vfcJ1FdWbaMQEx4m"/><span class="font-headline-sm text-label-md text-on-surface font-semibold tracking-tight">RelayForge</span></div><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><span class="material-symbols-outlined text-outline text-[16px]">folder_open</span><span class="font-label-sm text-on-surface font-mono">relayforge-core / frontend-react</span><span class="material-symbols-outlined text-outline text-[14px]">expand_more</span></div><div class="flex items-center gap-space-xs px-space-sm py-space-xs rounded bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer"><span class="material-symbols-outlined text-tertiary text-[14px]">fork_right</span><span class="font-label-sm text-on-surface-variant font-mono">feature/rf-cross-device-sync</span></div><div class="hidden xl:flex items-center gap-space-xs px-space-sm py-space-xs text-on-surface-variant"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span class="font-label-xs text-on-surface-variant">Connected: github.com/relayforge/core</span></div></div><div class="flex-1 max-w-xl mx-space-md hidden md:flex items-center"><div class="w-full flex items-center justify-between px-space-md py-space-xs rounded bg-surface-container-lowest border border-outline-variant/40 hover:border-outline focus-within:border-primary-container transition-all"><div class="flex items-center gap-space-sm text-outline"><span class="material-symbols-outlined text-[16px]">search</span><span class="font-label-sm text-outline">Search files, symbols or press ⌘K for AI...</span></div><kbd class="font-label-xs text-outline-variant bg-surface-container-high px-space-xs py-0.5 rounded border border-outline-variant/50">⌘K</kbd></div></div><div class="flex items-center gap-space-md shrink-0"><div class="hidden lg:flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-surface-container border border-primary/30 hover:border-primary transition-colors cursor-pointer"><span class="material-symbols-outlined text-primary text-[14px]">bolt</span><span class="font-label-xs text-primary font-medium">Claude 3.5 Sonnet (Agentic)</span><span class="material-symbols-outlined text-primary text-[12px]">arrow_drop_down</span></div><div class="flex items-center gap-space-xs border-l border-outline-variant/30 pl-space-sm"><button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Toggle Primary Side Bar"><span class="material-symbols-outlined text-[18px]">dock_to_left</span></button><button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Split Editor Right"><span class="material-symbols-outlined text-[18px]">vertical_split</span></button><button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Notifications"><span class="material-symbols-outlined text-[18px]">notifications</span></button><button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" title="Settings"><span class="material-symbols-outlined text-[18px]">settings</span></button></div><div class="relative flex items-center pl-space-xs"><img alt="Profile" class="w-6 h-6 rounded-full object-cover ring-1 ring-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKY8m79Y_VAbu5k2Y4F1G5VlXeXiVlA0FW-iMhypnimDtDiyHeWTmZAKQUaa945oBu8He279W0LISvuHJ87_-o5h2he_pSscanb0xW8cFXlkBH-xHk4yFSxjgW5qFJ_x7Z0VxaSkMhQGkwisKVyL-E2v0QtTLn5QBmElXVhW5-PJiyzPKn1enskiFLQfhCS5yoajufx5alSmfwdFv9RPoCBAD0-co2wTiPlFh4fkE"/><span class="absolute bottom-0 right-0 w-2 h-2 rounded-full bg-tertiary ring-1 ring-surface-container-low"></span></div></div></header><aside class="fixed left-0 top-10 bottom-6 w-12 bg-surface-container-lowest z-40 flex flex-col justify-between items-center py-space-sm border-r border-outline-variant/30 select-none"><nav class="flex flex-col items-center gap-space-xs w-full" data-active-classes="text-on-primary bg-primary-container border-l-2 border-primary"><a aria-current="page" class="w-full h-11 flex items-center justify-center transition-colors relative group text-on-primary bg-primary-container border-l-2 border-primary" data-path="ide-workspace" href="#" title="Explorer (⇧⌘E)"><span class="material-symbols-outlined text-[20px]">folder</span></a><a class="w-full h-11 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative group" data-path="global-search" href="#" title="Search (⇧⌘F)"><span class="material-symbols-outlined text-[20px]">search</span></a><a class="w-full h-11 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative group" data-path="source-control" href="#" title="Source Control (⌃⇧G)"><span class="material-symbols-outlined text-[20px]">commit</span><span class="absolute top-1.5 right-1.5 w-3.5 h-3.5 bg-primary-container text-on-primary-container font-label-xs text-[9px] flex items-center justify-center rounded-full font-bold">3</span></a><a class="w-full h-11 flex items-center justify-center text-tertiary hover:bg-surface-container hover:text-tertiary-fixed transition-colors relative group" data-path="ai-agent-panel" href="#" title="Forge AI Assistant (⌘L)"><span class="material-symbols-outlined text-[20px]">smart_toy</span><span class="absolute -top-0.5 right-1 w-1.5 h-1.5 bg-tertiary rounded-full animate-ping"></span></a><a class="w-full h-11 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative group" data-path="extensions" href="#" title="Extensions (⇧⌘X)"><span class="material-symbols-outlined text-[20px]">extension</span></a><a class="w-full h-11 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative group" data-path="github-sync" href="#" title="GitHub Sync &amp; PRs"><span class="material-symbols-outlined text-[20px]">sync</span></a><a class="w-full h-11 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors relative group" data-path="mobile-companion" href="#" title="Remote Devices &amp; Relays"><span class="material-symbols-outlined text-[20px]">devices</span></a></nav><div class="flex flex-col items-center gap-space-xs w-full"><button class="w-full h-11 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Accounts"><span class="material-symbols-outlined text-[20px]">account_circle</span></button><button class="w-full h-11 flex items-center justify-center text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" title="Manage Configuration"><span class="material-symbols-outlined text-[20px]">settings</span></button></div></aside><div class="pl-12"><main class="relative pt-10 pb-6 w-full min-h-screen bg-surface overflow-x-hidden"><div class="flex flex-col w-full h-[calc(100vh-4rem)] max-h-[calc(100vh-4rem)] overflow-hidden select-none">
+<!-- Top 3-Pane Body: Left Tree, Center Editor, Right AI Panel -->
+<div class="flex flex-1 w-full min-h-0 overflow-hidden bg-surface">
+<!-- 1. LEFT PANEL: File Explorer (~250px) -->
+<section class="w-64 shrink-0 flex flex-col bg-surface-container-low border-r border-outline-variant/30 text-on-surface">
+<!-- Section Title & Quick Actions -->
+<div class="h-8 px-space-md flex items-center justify-between bg-surface-container-low border-b border-outline-variant/20">
+<span class="font-label-xs uppercase tracking-wider text-outline font-semibold">Explorer: RelayForge-Core</span>
+<div class="flex items-center gap-0.5 text-on-surface-variant">
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-surface-container-highest hover:text-on-surface transition-colors" title="New File">
+<span class="material-symbols-outlined text-[15px]">note_add</span>
+</button>
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-surface-container-highest hover:text-on-surface transition-colors" title="New Folder">
+<span class="material-symbols-outlined text-[15px]">create_new_folder</span>
+</button>
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-surface-container-highest hover:text-on-surface transition-colors" title="Refresh Explorer">
+<span class="material-symbols-outlined text-[15px]">refresh</span>
+</button>
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-surface-container-highest hover:text-on-surface transition-colors" title="Collapse Folders">
+<span class="material-symbols-outlined text-[15px]">unfold_less</span>
+</button>
+</div>
+</div>
+<!-- File Tree Scrollable Area -->
+<div class="flex-1 overflow-y-auto font-label-sm text-on-surface-variant py-space-xs leading-none select-none">
+<!-- Collapsible .relayforge folder -->
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer text-outline">
+<span class="material-symbols-outlined text-[14px] mr-1">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary mr-1.5">folder_managed</span>
+<span class="text-on-surface font-mono">.relayforge</span>
+</div>
+<div class="pl-5">
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer text-outline">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-outline">data_object</span>
+<span class="font-mono text-outline hover:text-on-surface">config.json</span>
+</div>
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer text-outline">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-outline">lock</span>
+<span class="font-mono text-outline hover:text-on-surface">sync-manifest.lock</span>
+</div>
+</div>
+<!-- Collapsible src folder -->
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer mt-0.5">
+<span class="material-symbols-outlined text-[14px] mr-1 text-outline">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[15px] text-primary mr-1.5">folder</span>
+<span class="text-on-surface font-medium">src</span>
+</div>
+<!-- src > components -->
+<div class="pl-4">
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1 text-outline">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[15px] text-primary-fixed-dim mr-1.5">folder</span>
+<span class="text-on-surface-variant font-medium">components</span>
+</div>
+<!-- src > components > agent -->
+<div class="pl-4">
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1 text-outline">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[15px] text-tertiary-fixed mr-1.5">folder</span>
+<span class="text-on-surface-variant font-medium">agent</span>
+</div>
+<div class="pl-4">
+<div class="flex items-center justify-between h-5 px-space-sm hover:bg-surface-container cursor-pointer group">
+<div class="flex items-center min-w-0">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-primary">code</span>
+<span class="font-mono text-on-surface-variant group-hover:text-on-surface truncate">AgentPlanProgress.tsx</span>
+</div>
+<span class="text-[10px] font-mono text-tertiary font-bold ml-1">M</span>
+</div>
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-primary">code</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">DiffViewerModal.tsx</span>
+</div>
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-primary">code</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">ToolExecutionCard.tsx</span>
+</div>
+</div>
+<!-- src > components > editor -->
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1 text-outline">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[15px] text-primary-fixed-dim mr-1.5">folder</span>
+<span class="text-on-surface-variant font-medium">editor</span>
+</div>
+<div class="pl-4">
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-primary">code</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">MonacoEditorWrapper.tsx</span>
+</div>
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-primary">code</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">MinimapOverlay.tsx</span>
+</div>
+</div>
+<!-- src > components > sync -->
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1 text-outline">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[15px] text-primary-fixed-dim mr-1.5">folder</span>
+<span class="text-on-surface-variant font-medium">sync</span>
+</div>
+<div class="pl-4">
+<!-- Active selected file -->
+<div class="flex items-center justify-between h-5 px-space-sm bg-primary-container/20 text-on-primary-container font-semibold cursor-pointer">
+<div class="flex items-center min-w-0">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-primary">javascript</span>
+<span class="font-mono text-primary-fixed truncate">MobileRelayClient.ts</span>
+</div>
+<span class="text-[10px] font-mono text-tertiary-fixed font-bold ml-1">A</span>
+</div>
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-primary">javascript</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">GitHubSyncEngine.ts</span>
+</div>
+</div>
+</div>
+<!-- src > hooks -->
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1 text-outline">keyboard_arrow_right</span>
+<span class="material-symbols-outlined text-[15px] text-primary-fixed-dim mr-1.5">folder</span>
+<span class="text-on-surface-variant font-medium">hooks</span>
+</div>
+<!-- src root files -->
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-primary">code</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">App.tsx</span>
+</div>
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-primary">code</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">index.tsx</span>
+</div>
+</div>
+<!-- flutter-companion directory -->
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer mt-1">
+<span class="material-symbols-outlined text-[14px] mr-1 text-outline">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[15px] text-secondary-fixed mr-1.5">folder_special</span>
+<span class="text-on-surface font-medium">flutter-companion</span>
+</div>
+<div class="pl-4">
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1 text-outline">keyboard_arrow_down</span>
+<span class="material-symbols-outlined text-[15px] text-secondary-fixed mr-1.5">folder</span>
+<span class="text-on-surface-variant font-medium">lib</span>
+</div>
+<div class="pl-4">
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-secondary">phone_iphone</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">main.dart</span>
+</div>
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-secondary">phone_iphone</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">relay_service.dart</span>
+</div>
+</div>
+</div>
+<!-- Root Files -->
+<div class="mt-1">
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-outline">data_object</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">package.json</span>
+</div>
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-outline">settings</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">tsconfig.json</span>
+</div>
+<div class="flex items-center h-5 px-space-sm hover:bg-surface-container cursor-pointer">
+<span class="material-symbols-outlined text-[14px] mr-1.5 text-outline">info</span>
+<span class="font-mono text-on-surface-variant hover:text-on-surface truncate">README.md</span>
+</div>
+</div>
+</div>
+<!-- Accordion Bottom: OUTLINE & TIMELINE -->
+<div class="shrink-0 border-t border-outline-variant/30 font-label-xs bg-surface-container-low text-outline">
+<div class="flex items-center justify-between px-space-md py-1 border-b border-outline-variant/20 hover:text-on-surface cursor-pointer">
+<div class="flex items-center gap-1 font-semibold uppercase">
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Outline</span>
+</div>
+<span class="font-mono text-[9px] text-outline-variant">9 symbols</span>
+</div>
+<div class="flex items-center justify-between px-space-md py-1 hover:text-on-surface cursor-pointer">
+<div class="flex items-center gap-1 font-semibold uppercase">
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span>Timeline</span>
+</div>
+<span class="font-mono text-[9px] text-tertiary">3 commits (mobile)</span>
+</div>
+</div>
+</section>
+<!-- 2. CENTER PANEL: Monaco Editor + Split Terminal (Flexible Grow) -->
+<section class="flex-1 flex flex-col min-w-0 bg-surface">
+<!-- Tabs Bar -->
+<div class="h-9 bg-surface-container-low border-b border-outline-variant/30 flex items-center justify-between select-none">
+<div class="flex items-center h-full overflow-x-auto">
+<!-- Active Tab 1 -->
+<div class="h-full flex items-center gap-1.5 px-space-md bg-surface border-t-2 border-primary-container text-on-surface font-label-sm border-r border-outline-variant/20 cursor-pointer">
+<span class="material-symbols-outlined text-[15px] text-primary">javascript</span>
+<span class="font-mono text-[11px] font-medium">MobileRelayClient.ts</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary ml-1" title="Unsaved changes"></span>
+<button class="w-4 h-4 ml-1 flex items-center justify-center rounded hover:bg-surface-container-highest text-outline hover:text-on-surface" title="Close">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+</div>
+<!-- Tab 2 -->
+<div class="h-full flex items-center gap-1.5 px-space-md bg-surface-container-low hover:bg-surface-container text-outline hover:text-on-surface font-label-sm border-r border-outline-variant/20 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[15px] text-primary">code</span>
+<span class="font-mono text-[11px]">AgentPlanProgress.tsx</span>
+<button class="w-4 h-4 ml-1 flex items-center justify-center rounded hover:bg-surface-container-highest text-outline opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+</div>
+<!-- Tab 3 -->
+<div class="h-full flex items-center gap-1.5 px-space-md bg-surface-container-low hover:bg-surface-container text-outline hover:text-on-surface font-label-sm border-r border-outline-variant/20 cursor-pointer transition-colors">
+<span class="material-symbols-outlined text-[15px] text-outline">data_object</span>
+<span class="font-mono text-[11px]">package.json</span>
+<button class="w-4 h-4 ml-1 flex items-center justify-center rounded hover:bg-surface-container-highest text-outline opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[13px]">close</span>
+</button>
+</div>
+</div>
+<!-- Right tab actions -->
+<div class="flex items-center gap-1 px-space-md text-outline">
+<button class="w-6 h-6 flex items-center justify-center rounded hover:bg-surface-container hover:text-on-surface transition-colors" title="Split Editor Right">
+<span class="material-symbols-outlined text-[16px]">vertical_split</span>
+</button>
+<button class="w-6 h-6 flex items-center justify-center rounded hover:bg-surface-container hover:text-on-surface transition-colors" title="More Actions">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+<!-- Breadcrumbs Bar -->
+<div class="h-6 px-space-md bg-surface border-b border-outline-variant/20 flex items-center gap-1.5 text-[11px] font-mono text-outline select-none">
+<span class="hover:text-on-surface cursor-pointer">src</span>
+<span class="text-outline-variant">›</span>
+<span class="hover:text-on-surface cursor-pointer">sync</span>
+<span class="text-outline-variant">›</span>
+<div class="flex items-center gap-1 text-on-surface cursor-pointer font-medium">
+<span class="material-symbols-outlined text-[13px] text-primary">javascript</span>
+<span>MobileRelayClient.ts</span>
+</div>
+<span class="text-outline-variant">›</span>
+<div class="flex items-center gap-1 text-primary-fixed-dim cursor-pointer">
+<span class="material-symbols-outlined text-[13px]">functions</span>
+<span>syncWorkspaceWithRemote()</span>
+</div>
+</div>
+<!-- Main Code Canvas + Minimap Area -->
+<div class="flex-1 flex min-h-0 bg-surface text-on-surface font-body-sm relative overflow-hidden">
+<!-- Editor Code Lines -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden flex py-2 text-[12px] leading-5 font-mono">
+<!-- Line Numbers & Git Gutter -->
+<div class="w-12 shrink-0 select-none text-right pr-3 text-outline-variant flex flex-col font-mono text-[11px]">
+<span>1</span>
+<span>2</span>
+<span>3</span>
+<span>4</span>
+<span>5</span>
+<span>6</span>
+<span>7</span>
+<span>8</span>
+<span>9</span>
+<span>10</span>
+<span>11</span>
+<span>12</span>
+<span>13</span>
+<span>14</span>
+<span>15</span>
+<span>16</span>
+<span>17</span>
+<span class="text-tertiary font-bold border-r-2 border-tertiary -mr-3 pr-3">18</span>
+<span class="text-tertiary font-bold border-r-2 border-tertiary -mr-3 pr-3">19</span>
+<span class="text-tertiary font-bold border-r-2 border-tertiary -mr-3 pr-3">20</span>
+<span>21</span>
+<span>22</span>
+<span>23</span>
+<span>24</span>
+<span>25</span>
+<span>26</span>
+<span>27</span>
+<span class="text-primary font-bold bg-surface-container-high/50 -mr-3 pr-3">28</span>
+<span>29</span>
+<span>30</span>
+<span>31</span>
+<span>32</span>
+<span>33</span>
+<span>34</span>
+<span>35</span>
+<span>36</span>
+</div>
+<!-- Code Content with Semantic Coloring -->
+<div class="flex-1 min-w-0 pl-3 pr-4 font-mono">
+<div><span class="text-primary-container font-semibold">import</span> <span class="text-tertiary-fixed">{ WebSocket }</span> <span class="text-primary-container font-semibold">from</span> <span class="text-tertiary-fixed-dim">'ws'</span>;</div>
+<div><span class="text-primary-container font-semibold">import</span> <span class="text-tertiary-fixed">{ GitHubSyncEngine }</span> <span class="text-primary-container font-semibold">from</span> <span class="text-tertiary-fixed-dim">'./GitHubSyncEngine'</span>;</div>
+<div><span class="text-primary-container font-semibold">import</span> <span class="text-tertiary-fixed">{ parseAstDiff, HandoffPayload }</span> <span class="text-primary-container font-semibold">from</span> <span class="text-tertiary-fixed-dim">'@relayforge/ast-parser'</span>;</div>
+<div class="h-4"></div>
+<div><span class="text-outline italic">// Direct WebRTC / Local WebSocket bridge for Flutter companion</span></div>
+<div><span class="text-primary-container font-semibold">export class</span> <span class="text-secondary-fixed font-semibold">MobileRelayClient</span> <span class="text-primary-container font-semibold">extends</span> <span class="text-secondary-fixed">EventEmitter</span> {</div>
+<div class="pl-4"><span class="text-primary-fixed-dim">private</span> <span class="text-on-surface">socket</span>: <span class="text-secondary-fixed">WebSocket</span> | <span class="text-primary-container">null</span> = <span class="text-primary-container">null</span>;</div>
+<div class="pl-4"><span class="text-primary-fixed-dim">private</span> <span class="text-on-surface">syncEngine</span>: <span class="text-secondary-fixed">GitHubSyncEngine</span>;</div>
+<div class="pl-4"><span class="text-primary-fixed-dim">private</span> <span class="text-on-surface">deviceFingerprint</span>: <span class="text-primary-container font-semibold">string</span>;</div>
+<div class="h-4"></div>
+<div class="pl-4"><span class="text-primary-container font-semibold">constructor</span>(<span class="text-on-surface">engine</span>: <span class="text-secondary-fixed">GitHubSyncEngine</span>) {</div>
+<div class="pl-8"><span class="text-primary-fixed-dim">super</span>();</div>
+<div class="pl-8"><span class="text-primary-fixed-dim">this</span>.<span class="text-on-surface">syncEngine</span> = <span class="text-on-surface">engine</span>;</div>
+<div class="pl-8"><span class="text-primary-fixed-dim">this</span>.<span class="text-on-surface">deviceFingerprint</span> = <span class="text-tertiary-fixed-dim">'rf_companion_v2_9f8a'</span>;</div>
+<div class="pl-4">}</div>
+<div class="h-4"></div>
+<!-- Added block with subtle green background -->
+<div class="bg-tertiary-container/10 -ml-3 pl-7 border-l-2 border-tertiary">
+<span class="text-outline italic">// Line 18: Reconcile offline mobile commits upon LAN handoff connection</span>
+</div>
+<div class="bg-tertiary-container/10 -ml-3 pl-7 border-l-2 border-tertiary">
+<span class="text-primary-container font-semibold">public async</span> <span class="text-secondary-fixed">syncWorkspaceWithRemote</span>(<span class="text-on-surface">payload</span>: <span class="text-secondary-fixed">HandoffPayload</span>): <span class="text-secondary-fixed">Promise</span>&lt;<span class="text-primary-container">boolean</span>&gt; {
+            </div>
+<div class="bg-tertiary-container/10 -ml-3 pl-7 border-l-2 border-tertiary">
+<span class="pl-4"><span class="text-primary-container font-semibold">const</span> <span class="text-on-surface">{ pendingPatches, targetBranch, clientSeq }</span> = <span class="text-on-surface">payload</span>;</span>
+</div>
+<div class="pl-8"><span class="text-primary-container font-semibold">const</span> <span class="text-on-surface">hasDiverged</span> = <span class="text-primary-container font-semibold">await</span> <span class="text-primary-fixed-dim">this</span>.<span class="text-on-surface">syncEngine</span>.<span class="text-secondary-fixed">detectBranchDivergence</span>(<span class="text-on-surface">targetBranch</span>);</div>
+<div class="h-4"></div>
+<div class="pl-8"><span class="text-primary-container font-semibold">if</span> (<span class="text-on-surface">hasDiverged</span>) {</div>
+<div class="pl-12"><span class="text-primary-fixed-dim">this</span>.<span class="text-secondary-fixed">emit</span>(<span class="text-tertiary-fixed-dim">'sync:divergence_warning'</span>, { <span class="text-on-surface">branch: targetBranch, clientSeq</span> });</div>
+<div class="pl-12"><span class="text-primary-container font-semibold">const</span> <span class="text-on-surface">reconciledAst</span> = <span class="text-primary-container font-semibold">await</span> <span class="text-secondary-fixed">parseAstDiff</span>(<span class="text-on-surface">pendingPatches</span>, { <span class="text-on-surface">optimistic: <span class="text-primary">true</span></span> });</div>
+<div class="pl-12"><span class="text-primary-container font-semibold">return</span> <span class="text-primary-fixed-dim">this</span>.<span class="text-on-surface">syncEngine</span>.<span class="text-secondary-fixed">applyThreeWayMerge</span>(<span class="text-on-surface">reconciledAst</span>);</div>
+<div class="pl-8">}</div>
+<div class="h-4"></div>
+<!-- Active focused line -->
+<div class="bg-surface-container-high/60 -ml-3 pl-3 py-0.5 flex items-center relative">
+<div class="absolute left-0 top-0 bottom-0 w-0.5 bg-primary"></div>
+<span class="pl-8"><span class="text-primary-container font-semibold">return</span> <span class="text-primary-fixed-dim">this</span>.<span class="text-on-surface">syncEngine</span>.<span class="text-secondary-fixed">fastForwardBranch</span>(<span class="text-on-surface">targetBranch</span>);</span>
+<!-- Blinking cursor -->
+<span class="inline-block w-1.5 h-4 bg-primary ml-1 animate-pulse"></span>
+</div>
+<!-- Ghost text suggestion from Forge Agent -->
+<div class="pl-8 text-secondary-fixed/50 italic flex items-center gap-1.5 py-0.5">
+<span class="material-symbols-outlined text-[13px] text-tertiary">bolt</span>
+<span>// Forge AI (Tab to apply): Automatically reconcile branch with mobile offline commits via AST diff</span>
+</div>
+<div class="pl-4">}</div>
+<div class="h-4"></div>
+<div class="pl-4"><span class="text-primary-container font-semibold">public</span> <span class="text-secondary-fixed">disconnectRelay</span>(): <span class="text-primary-container">void</span> {</div>
+<div class="pl-8"><span class="text-primary-fixed-dim">this</span>.<span class="text-on-surface">socket</span>?.<span class="text-secondary-fixed">close</span>(<span class="text-tertiary-fixed-dim">1000</span>, <span class="text-tertiary-fixed-dim">'Handoff complete'</span>);</div>
+<div class="pl-4">}</div>
+<div>}</div>
+</div>
+</div>
+<!-- Minimap Column (~64px) -->
+<div class="w-16 shrink-0 bg-surface-container-lowest/60 border-l border-outline-variant/20 relative select-none py-2 px-1 flex flex-col gap-0.5">
+<!-- Diff bar indicators in minimap -->
+<div class="w-full h-1 bg-outline-variant/30 rounded-xs"></div>
+<div class="w-4/5 h-1 bg-outline-variant/30 rounded-xs"></div>
+<div class="w-3/4 h-1 bg-outline-variant/30 rounded-xs"></div>
+<div class="w-1/2 h-1 bg-outline-variant/20 rounded-xs"></div>
+<div class="w-5/6 h-1 bg-tertiary rounded-xs"></div>
+<div class="w-full h-1 bg-tertiary rounded-xs"></div>
+<div class="w-2/3 h-1 bg-tertiary rounded-xs"></div>
+<div class="w-3/4 h-1 bg-outline-variant/30 rounded-xs"></div>
+<div class="w-1/2 h-1 bg-outline-variant/30 rounded-xs"></div>
+<div class="w-4/5 h-1 bg-outline-variant/30 rounded-xs"></div>
+<div class="w-3/5 h-1 bg-primary rounded-xs"></div>
+<div class="w-2/3 h-1 bg-outline-variant/20 rounded-xs"></div>
+<!-- Viewport slider frame -->
+<div class="absolute top-4 left-0 right-0 h-16 bg-surface-container-high/40 border border-outline-variant/40 rounded-xs pointer-events-none"></div>
+</div>
+</div>
+<!-- Bottom Docked Terminal Panel (Split height: ~170px) -->
+<div class="h-44 shrink-0 bg-surface-container-lowest border-t border-outline-variant/30 flex flex-col">
+<!-- Terminal Header Tabs -->
+<div class="h-7 px-space-md bg-surface-container-low border-b border-outline-variant/20 flex items-center justify-between select-none">
+<div class="flex items-center gap-space-md text-[11px] font-sans">
+<button class="flex items-center gap-1 font-semibold text-on-surface border-b-2 border-primary-container pb-0.5">
+<span>TERMINAL</span>
+</button>
+<button class="flex items-center gap-1 text-outline hover:text-on-surface pb-0.5">
+<span>PROBLEMS</span>
+<span class="px-1 py-0.2 rounded-full bg-surface-container-highest text-[9px] font-mono">0</span>
+</button>
+<button class="text-outline hover:text-on-surface pb-0.5">OUTPUT</button>
+<button class="text-outline hover:text-on-surface pb-0.5">DEBUG CONSOLE</button>
+<button class="flex items-center gap-1 text-tertiary hover:text-tertiary-fixed pb-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span>AGENT ACTIVITY</span>
+</button>
+</div>
+<div class="flex items-center gap-2 text-outline">
+<span class="text-[10px] font-mono text-outline-variant">zsh (relayforge-sync-daemon)</span>
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-surface-container-high hover:text-on-surface" title="Split Terminal">
+<span class="material-symbols-outlined text-[14px]">add</span>
+</button>
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-surface-container-high hover:text-on-surface" title="Maximize Panel">
+<span class="material-symbols-outlined text-[14px]">expand_less</span>
+</button>
+<button class="w-5 h-5 flex items-center justify-center rounded hover:bg-surface-container-high hover:text-on-surface" title="Close Panel">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+</div>
+<!-- Terminal Output Shell -->
+<div class="flex-1 p-space-md overflow-y-auto font-mono text-[11px] leading-relaxed text-on-surface bg-surface-container-lowest">
+<div class="text-outline-variant font-mono">RelayForge Development Environment v1.4.2 [Built-in WebSocket Relay Core]</div>
+<div class="flex items-center gap-1 text-primary-fixed-dim mt-1">
+<span class="text-tertiary font-bold">user@relayforge-mbp</span>:<span class="text-primary-container font-semibold">~/relayforge-core</span> <span class="text-outline-variant font-medium">(feature/rf-cross-device-sync)</span> $ relayforge sync --daemon
+          </div>
+<div class="text-outline mt-0.5">[14:38:02] <span class="text-primary">[RelayForge]</span> Daemon started on port <span class="text-tertiary-fixed">9443</span> • WebSocket listener active.</div>
+<div class="text-outline">[14:38:03] <span class="text-primary">[RelayForge]</span> GitHub upstream: <span class="text-secondary-fixed">github.com/relayforge/core</span> (synced at HEAD: <span class="text-outline-variant">b82a7f</span>).</div>
+<div class="text-tertiary-fixed mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+<span>[RelayForge] Mobile companion authenticated: iPhone 15 Pro (Session #rf_sess_891).</span>
+</div>
+<div class="text-on-surface font-semibold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[14px] text-primary">arrow_forward</span>
+<span>[RelayForge] Ready for mobile companion peer handoff. 0 merge conflicts detected.</span>
+</div>
+<div class="flex items-center gap-1 text-primary-fixed-dim mt-1">
+<span class="text-tertiary font-bold">user@relayforge-mbp</span>:<span class="text-primary-container font-semibold">~/relayforge-core</span> <span class="text-outline-variant font-medium">(feature/rf-cross-device-sync)</span> $ <span class="w-1.5 h-3.5 bg-on-surface inline-block animate-pulse align-middle"></span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. RIGHT PANEL: AI Agent Panel (~340px) -->
+<aside class="w-80 shrink-0 bg-surface-container-low border-l border-outline-variant/30 flex flex-col justify-between select-none">
+<!-- Agent Header -->
+<div class="shrink-0 p-space-md border-b border-outline-variant/20 bg-surface-container-low">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-tertiary text-[18px]">smart_toy</span>
+<span class="font-headline-sm text-[13px] font-semibold tracking-tight text-on-surface">FORGE AGENT</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20 text-[10px] font-mono flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[11px]">bolt</span> 3.5 Sonnet
+            </span>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1 border-t border-outline-variant/10 text-[10px] font-mono text-outline">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span>
+<span class="text-primary-fixed font-medium">Analyzing &amp; Planning...</span>
+</div>
+<span class="text-outline-variant">14 files indexed</span>
+</div>
+</div>
+<!-- Agent Activity / Plan Feed -->
+<div class="flex-1 overflow-y-auto p-space-md space-y-space-md text-[11px] font-sans">
+<!-- Active Goal Box -->
+<div class="p-space-md rounded bg-surface-container border border-outline-variant/40">
+<span class="font-label-xs uppercase text-outline font-semibold tracking-wider">Current Goal</span>
+<p class="text-on-surface mt-1 font-medium leading-relaxed">
+            Implement zero-conflict branch handoff when switching from mobile app back to desktop IDE.
+          </p>
+</div>
+<!-- Tool Execution Chip -->
+<div class="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-surface-container-highest/80 border border-outline-variant/30 text-tertiary-fixed font-mono text-[10px]">
+<span class="material-symbols-outlined text-[13px] text-tertiary">terminal</span>
+<span>Executed git.status() — 0 uncommitted conflicts</span>
+</div>
+<!-- Task Timeline Stepper -->
+<div class="relative pl-5 border-l-2 border-outline-variant/40 space-y-4 my-2">
+<!-- Step 1 (Completed) -->
+<div class="relative">
+<div class="absolute -left-[25px] top-0.5 w-4 h-4 rounded-full bg-surface-container-highest border border-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[11px] font-bold">check</span>
+</div>
+<div class="font-medium text-on-surface">Analyze src/sync/MobileRelayClient.ts &amp; GitHubSyncEngine.ts</div>
+<div class="text-[10px] text-outline font-mono mt-0.5">Inspected 318 AST nodes • verified WebSocket hooks</div>
+</div>
+<!-- Step 2 (Completed) -->
+<div class="relative">
+<div class="absolute -left-[25px] top-0.5 w-4 h-4 rounded-full bg-surface-container-highest border border-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[11px] font-bold">check</span>
+</div>
+<div class="font-medium text-on-surface">Verify pending commits on mobile feature branch</div>
+<div class="text-[10px] text-outline font-mono mt-0.5">Found commit 9f8a3c ("Refactor sync payload schema")</div>
+</div>
+<!-- Step 3 (In Progress) -->
+<div class="relative">
+<div class="absolute -left-[25px] top-0.5 w-4 h-4 rounded-full bg-primary-container border-2 border-primary flex items-center justify-center animate-pulse">
+<span class="w-1.5 h-1.5 rounded-full bg-on-primary"></span>
+</div>
+<div class="font-semibold text-primary">Propose patch with optimistic cache fallback</div>
+<div class="text-[10px] text-outline font-mono mt-0.5">2 files affected • 1 hunk ready for review</div>
+</div>
+</div>
+<!-- Code Diff Snippet Card within Agent Panel -->
+<div class="rounded bg-surface-container-lowest border border-outline-variant/50 overflow-hidden font-mono text-[10px]">
+<div class="px-2.5 py-1.5 bg-surface-container flex items-center justify-between border-b border-outline-variant/30">
+<div class="flex items-center gap-1.5 text-on-surface font-semibold">
+<span class="material-symbols-outlined text-[13px] text-primary">drive_file_rename</span>
+<span>MobileRelayClient.ts</span>
+</div>
+<span class="text-tertiary font-bold">+5 -1</span>
+</div>
+<div class="p-2 space-y-0.5 leading-snug">
+<div class="text-error bg-error-container/20 px-1 py-0.5 rounded-xs line-through select-none">
+              - return this.syncEngine.forcePullBranch(targetBranch);
+            </div>
+<div class="text-tertiary-fixed bg-tertiary-container/20 px-1 py-0.5 rounded-xs select-none">
+              + const hasDiverged = await this.syncEngine.detectBranchDivergence(targetBranch);
+            </div>
+<div class="text-tertiary-fixed bg-tertiary-container/20 px-1 py-0.5 rounded-xs select-none">
+              + if (hasDiverged) return this.applyThreeWayMerge(reconciledAst);
+            </div>
+</div>
+<div class="p-2 bg-surface-container-low flex items-center gap-2 border-t border-outline-variant/30">
+<button class="flex-1 py-1 px-2 rounded bg-primary-container hover:bg-secondary-container text-on-primary text-center font-sans font-semibold text-[11px] transition-colors flex items-center justify-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[13px]">check</span>
+<span>Approve &amp; Apply (⌘↵)</span>
+</button>
+<button class="py-1 px-2 rounded bg-surface-container hover:bg-surface-container-high text-outline hover:text-on-surface font-sans text-[11px] transition-colors">
+              Reject
+            </button>
+</div>
+</div>
+</div>
+<!-- Natural Language Query Input Dock -->
+<div class="shrink-0 p-space-md bg-surface-container-low border-t border-outline-variant/30">
+<div class="relative bg-surface-container-lowest border border-outline-variant/40 rounded focus-within:border-primary-container transition-all p-2 flex flex-col gap-2">
+<textarea class="bg-transparent text-[11px] font-sans text-on-surface placeholder:text-outline focus:outline-none resize-none" placeholder="Ask Forge Agent or explain code... (@ to mention file)" rows="2"></textarea>
+<div class="flex items-center justify-between pt-1 border-t border-outline-variant/20">
+<div class="flex items-center gap-1">
+<button class="px-1.5 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-[10px] font-mono text-outline hover:text-on-surface flex items-center gap-0.5">
+<span>@</span> <span>Add Context</span>
+</button>
+<button class="px-1.5 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-[10px] font-mono text-outline hover:text-on-surface">
+<span>#commit</span>
+</button>
+</div>
+<button class="w-6 h-6 rounded bg-primary-container hover:bg-secondary-container text-on-primary flex items-center justify-center transition-colors shadow-sm" title="Send to Agent (Enter)">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</div>
+<!-- Interactive Keyboard Shortcuts & UI State Handlers -->
+<script>
+  // Simple micro-interaction for command execution simulation
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
+      const approveBtn = document.querySelector('button:has(.material-symbols-outlined)');
+      if (approveBtn) {
+        approveBtn.classList.add('scale-95');
+        setTimeout(() => approveBtn.classList.remove('scale-95'), 150);
+      }
+    }
+  });
+</script><aside class="fixed bottom-9 right-4 z-40 flex items-center gap-space-md px-space-md py-space-sm rounded-full bg-surface-container-high border border-primary/40 shadow-lg text-on-surface select-none backdrop-blur-md"><span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span><span class="font-label-sm font-body-sm text-on-surface">Desktop Connected — Synchronised with Mobile • Ref <span class="font-mono text-primary">#b82a7f</span></span><button class="w-4 h-4 flex items-center justify-center rounded text-outline hover:text-on-surface transition-colors ml-space-xs" onclick="this.parentElement.remove()"><span class="material-symbols-outlined text-[14px]">close</span></button></aside></main></div><footer class="fixed bottom-0 left-0 right-0 h-6 bg-primary-container text-on-primary-container z-50 flex items-center justify-between px-space-md text-[11px] font-mono select-none"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs cursor-pointer hover:bg-secondary-container px-space-xs py-0.5 rounded transition-colors"><span class="material-symbols-outlined text-[13px]">fork_right</span><span>feature/rf-cross-device-sync*</span></div><div class="flex items-center gap-space-xs cursor-pointer hover:bg-secondary-container px-space-xs py-0.5 rounded transition-colors"><span class="material-symbols-outlined text-[13px]">sync_alt</span><span>0↓ 2↑</span></div><div class="flex items-center gap-space-xs cursor-pointer hover:bg-secondary-container px-space-xs py-0.5 rounded transition-colors"><span class="material-symbols-outlined text-[13px]">cancel</span><span>0</span><span class="material-symbols-outlined text-[13px] ml-space-xs">warning</span><span>1</span></div></div><div class="hidden md:flex items-center gap-space-xs text-on-primary-container font-sans cursor-pointer hover:bg-secondary-container px-space-md py-0.5 rounded transition-colors"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span><span>Mobile Companion Connected (iPhone 15 Pro • synced 2m ago)</span></div><div class="flex items-center gap-space-md"><span class="cursor-pointer hover:bg-secondary-container px-space-xs py-0.5 rounded transition-colors">Ln 42, Col 18</span><span class="hidden sm:inline cursor-pointer hover:bg-secondary-container px-space-xs py-0.5 rounded transition-colors">Spaces: 2</span><span class="hidden sm:inline cursor-pointer hover:bg-secondary-container px-space-xs py-0.5 rounded transition-colors">UTF-8</span><span class="cursor-pointer hover:bg-secondary-container px-space-xs py-0.5 rounded transition-colors">TypeScript React</span><span class="hidden lg:inline cursor-pointer hover:bg-secondary-container px-space-xs py-0.5 rounded transition-colors">Prettier</span><div class="flex items-center gap-space-xs cursor-pointer hover:bg-secondary-container px-space-xs py-0.5 rounded transition-colors"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span><span>RelayForge Engine: Online</span></div></div></footer></body></html>

@@ -1,0 +1,666 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --rf-surface: #f8fafc;
+  --rf-surface-dim: #f1f5f9;
+  --rf-surface-bright: #e2e8f0;
+  --rf-surface-container-lowest: #eef2f6;
+  --rf-surface-container-low: #f1f5f9;
+  --rf-surface-container: #ffffff;
+  --rf-surface-container-high: #e2e8f0;
+  --rf-surface-container-highest: #cbd5e1;
+  --rf-surface-variant: #e2e8f0;
+  --rf-background: #f8fafc;
+
+  --rf-on-surface: #0f172a;
+  --rf-on-surface-variant: #334155;
+  --rf-on-background: #0f172a;
+  --rf-outline: #64748b;
+  --rf-outline-variant: #cbd5e1;
+
+  --rf-primary: #0369a1;
+  --rf-on-primary: #ffffff;
+  --rf-primary-container: #007acc;
+  --rf-on-primary-container: #ffffff;
+  --rf-primary-fixed: #0284c7;
+  --rf-primary-fixed-dim: #0369a1;
+
+  --rf-secondary: #0284c7;
+  --rf-on-secondary: #ffffff;
+  --rf-secondary-container: #005d96;
+  --rf-on-secondary-container: #ffffff;
+  --rf-secondary-fixed: #0369a1;
+  --rf-secondary-fixed-dim: #0284c7;
+
+  --rf-tertiary: #0f766e;
+  --rf-on-tertiary: #ffffff;
+  --rf-tertiary-container: #0d9488;
+  --rf-on-tertiary-container: #ffffff;
+  --rf-tertiary-fixed: #0f766e;
+  --rf-tertiary-fixed-dim: #115e59;
+
+  --rf-error: #dc2626;
+  --rf-on-error: #ffffff;
+  --rf-error-container: #fee2e2;
+  --rf-on-error-container: #991b1b;
+
+  --rf-scrollbar-track: #f1f5f9;
+  --rf-scrollbar-thumb: #cbd5e1;
+  --rf-scrollbar-thumb-hover: #94a3b8;
+}
+
+.dark {
+  --rf-surface: #131313;
+  --rf-surface-dim: #131313;
+  --rf-surface-bright: #393939;
+  --rf-surface-container-lowest: #0e0e0e;
+  --rf-surface-container-low: #1b1b1c;
+  --rf-surface-container: #202020;
+  --rf-surface-container-high: #2a2a2a;
+  --rf-surface-container-highest: #353535;
+  --rf-surface-variant: #353535;
+  --rf-background: #131313;
+
+  --rf-on-surface: #e5e2e1;
+  --rf-on-surface-variant: #c0c7d3;
+  --rf-on-background: #e5e2e1;
+  --rf-outline: #8a919d;
+  --rf-outline-variant: #404751;
+
+  --rf-primary: #9fcaff;
+  --rf-on-primary: #003258;
+  --rf-primary-container: #007acc;
+  --rf-on-primary-container: #ffffff;
+  --rf-primary-fixed: #d1e4ff;
+  --rf-primary-fixed-dim: #9fcaff;
+
+  --rf-secondary: #99cbff;
+  --rf-on-secondary: #003355;
+  --rf-secondary-container: #005d96;
+  --rf-on-secondary-container: #aed5ff;
+  --rf-secondary-fixed: #cfe5ff;
+  --rf-secondary-fixed-dim: #99cbff;
+
+  --rf-tertiary: #61dac1;
+  --rf-on-tertiary: #00382e;
+  --rf-tertiary-container: #008672;
+  --rf-on-tertiary-container: #ffffff;
+  --rf-tertiary-fixed: #80f7dc;
+  --rf-tertiary-fixed-dim: #61dac1;
+
+  --rf-error: #ffb4ab;
+  --rf-on-error: #690005;
+  --rf-error-container: #93000a;
+  --rf-on-error-container: #ffdad6;
+
+  --rf-scrollbar-track: #131313;
+  --rf-scrollbar-thumb: #353535;
+  --rf-scrollbar-thumb-hover: #404751;
+}
+
+@theme inline {
+  --color-surface: var(--rf-surface);
+  --color-surface-dim: var(--rf-surface-dim);
+  --color-surface-bright: var(--rf-surface-bright);
+  --color-surface-container-lowest: var(--rf-surface-container-lowest);
+  --color-surface-container-low: var(--rf-surface-container-low);
+  --color-surface-container: var(--rf-surface-container);
+  --color-surface-container-high: var(--rf-surface-container-high);
+  --color-surface-container-highest: var(--rf-surface-container-highest);
+  --color-surface-variant: var(--rf-surface-variant);
+  --color-background: var(--rf-background);
+
+  --color-on-surface: var(--rf-on-surface);
+  --color-on-surface-variant: var(--rf-on-surface-variant);
+  --color-on-background: var(--rf-on-background);
+  --color-outline: var(--rf-outline);
+  --color-outline-variant: var(--rf-outline-variant);
+
+  --color-primary: var(--rf-primary);
+  --color-on-primary: var(--rf-on-primary);
+  --color-primary-container: var(--rf-primary-container);
+  --color-on-primary-container: var(--rf-on-primary-container);
+  --color-primary-fixed: var(--rf-primary-fixed);
+  --color-primary-fixed-dim: var(--rf-primary-fixed-dim);
+
+  --color-secondary: var(--rf-secondary);
+  --color-on-secondary: var(--rf-on-secondary);
+  --color-secondary-container: var(--rf-secondary-container);
+  --color-on-secondary-container: var(--rf-on-secondary-container);
+  --color-secondary-fixed: var(--rf-secondary-fixed);
+  --color-secondary-fixed-dim: var(--rf-secondary-fixed-dim);
+
+  --color-tertiary: var(--rf-tertiary);
+  --color-on-tertiary: var(--rf-on-tertiary);
+  --color-tertiary-container: var(--rf-tertiary-container);
+  --color-on-tertiary-container: var(--rf-on-tertiary-container);
+  --color-tertiary-fixed: var(--rf-tertiary-fixed);
+  --rf-tertiary-fixed-dim: var(--rf-tertiary-fixed-dim);
+
+  --color-error: var(--rf-error);
+  --color-on-error: var(--rf-on-error);
+  --color-error-container: var(--rf-error-container);
+  --color-on-error-container: var(--rf-on-error-container);
+
+  --font-sans: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--rf-surface);
+    color: var(--rf-on-surface);
+    font-family: var(--font-sans);
+    overscroll-behavior: none;
+  }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 20;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--rf-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--rf-scrollbar-thumb);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--rf-scrollbar-thumb-hover);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes rf-marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.rf-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: rf-marquee-ltr 16s linear infinite;
+}
+
+.rf-marquee-viewport:hover .rf-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideBack {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes axion-blur-reveal {
+  0% {
+    filter: blur(35.2px); /* 88% blur */
+    opacity: 0.12;
+  }
+  16.67% {
+    filter: blur(30.8px); /* 77% blur */
+    opacity: 0.25;
+  }
+  33.33% {
+    filter: blur(24px); /* 60% blur */
+    opacity: 0.45;
+  }
+  50% {
+    filter: blur(12px); /* 30% blur */
+    opacity: 0.72;
+  }
+  66.67% {
+    filter: blur(8px); /* 20% blur */
+    opacity: 0.85;
+  }
+  83.33% {
+    filter: blur(4px); /* 10% blur */
+    opacity: 0.94;
+  }
+  100% {
+    filter: blur(0px); /* 100% clean */
+    opacity: 1;
+  }
+}
+
+.axion-blur-reveal {
+  animation: axion-blur-reveal 3.2s ease-out forwards;
+  will-change: filter, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/*
+ * From Uiverse.io by MuhammadHasann - https://uiverse.io/MuhammadHasann/nasty-moth-15
+ * MIT License, Copyright (c) MuhammadHasann (Muhammad Hasan)
+ */
+.mh-toggle-cont {
+  --primary: #54a8fc;
+  --light: #d9d9d9;
+  --dark: #121212;
+  --gray: #414344;
+  --second: transparent;
+
+  position: relative;
+  z-index: 10;
+
+  width: fit-content;
+  height: 50px;
+
+  border-radius: 9999px;
+}
+
+.mh-toggle-cont .mh-toggle-input {
+  display: none;
+}
+
+.mh-toggle-cont .mh-toggle-label {
+  --gap: 5px;
+  --width: 50px;
+
+  cursor: pointer;
+
+  position: relative;
+  display: inline-block;
+
+  padding: 0.5rem;
+  width: calc((var(--width) + var(--gap)) * 2);
+  height: 100%;
+  background-color: var(--dark);
+
+  border: 1px solid #777777;
+  border-bottom: 0;
+
+  border-radius: 9999px;
+  box-sizing: content-box;
+  transition: all 0.3s ease-in-out;
+}
+
+.mh-toggle-label::before {
+  content: "";
+
+  position: absolute;
+  z-index: -10;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: calc(100% + 1.5rem);
+  height: calc(100% + 1.5rem);
+  background-color: var(--gray);
+
+  border: 1px solid #777777;
+  border-bottom: 0;
+  border-radius: 9999px;
+
+  transition: all 0.3s ease-in-out;
+}
+
+.mh-toggle-label::after {
+  content: "";
+
+  position: absolute;
+  z-index: -10;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    circle at 50% -100%,
+    rgb(58, 155, 252) 0%,
+    rgba(12, 12, 12, 1) 80%
+  );
+
+  border-radius: 9999px;
+}
+
+.mh-toggle-cont .mh-toggle-label .mh-cont-icon {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: var(--width);
+  height: 50px;
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    #666666 0%,
+    var(--gray) 100%
+  );
+
+  border: 1px solid #aaaaaa;
+  border-bottom: 0;
+  border-radius: 9999px;
+  box-shadow: inset 0 -0.15rem 0.15rem var(--primary),
+    inset 0 0 0.5rem 0.75rem var(--second);
+
+  transition: transform 0.3s ease-in-out;
+}
+
+.mh-cont-icon {
+  overflow: clip;
+  position: relative;
+}
+
+.mh-cont-icon .mh-sparkle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+
+  display: block;
+
+  width: calc(var(--width) * 1px);
+  aspect-ratio: 1;
+  background-color: var(--light);
+
+  border-radius: 50%;
+  transform-origin: 50% 50%;
+  rotate: calc(1deg * var(--deg));
+  transform: translate(-50%, -50%);
+  animation: mh-sparkle calc(100s / var(--duration)) linear
+    calc(0s / var(--duration)) infinite;
+}
+
+@keyframes mh-sparkle {
+  to {
+    width: calc(var(--width) * 0.5px);
+    transform: translate(2000%, -50%);
+  }
+}
+
+.mh-cont-icon .mh-icon {
+  width: 1.1rem;
+  fill: var(--light);
+}
+
+.mh-toggle-cont:has(.mh-toggle-input:checked) {
+  --checked: true;
+}
+
+.mh-toggle-cont:has(.mh-toggle-input:checked) .mh-toggle-label {
+  background-color: #41434400;
+
+  border: 1px solid #3d6970;
+  border-bottom: 0;
+}
+
+.mh-toggle-cont:has(.mh-toggle-input:checked) .mh-toggle-label::before {
+  box-shadow: 0 1rem 2.5rem -2rem #0080ff;
+}
+
+.mh-toggle-cont:has(.mh-toggle-input:checked) .mh-toggle-label .mh-cont-icon {
+  overflow: visible;
+
+  background-image: radial-gradient(
+    circle at 50% 0%,
+    #045ab1 0%,
+    var(--primary) 100%
+  );
+
+  border: 1px solid var(--primary);
+  border-bottom: 0;
+
+  transform: translateX(calc((var(--gap) * 2) + 100%)) rotate(-225deg);
+}
+
+.mh-toggle-cont:has(.mh-toggle-input:checked)
+  .mh-toggle-label
+  .mh-cont-icon
+  .mh-sparkle {
+  z-index: -10;
+
+  width: calc(var(--width) * 1.5px);
+  background-color: #acacac;
+
+  animation: mh-sparkle-checked calc(100s / var(--duration)) linear
+    calc(10s / var(--duration)) infinite;
+}
+
+@keyframes mh-sparkle-checked {
+  to {
+    width: calc(var(--width) * 1px);
+    transform: translate(5000%, -50%);
+  }
+}
+
+/*
+ * From Uiverse.io by Lissy2019 - https://uiverse.io/Lissy2019/fat-wasp-24
+ * MIT License, Copyright (c) SelfMadeSystem - https://uiverse.io/SelfMadeSystem/pretty-treefrog-77, Lissy2019
+ */
+.lissy-loader {
+  display: flex;
+  margin: 0.25em 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.lissy-dash {
+  animation: lissy-dashArray 2s ease-in-out infinite,
+    lissy-dashOffset 2s linear infinite;
+}
+
+.lissy-spin {
+  animation: lissy-spinDashArray 2s ease-in-out infinite,
+    lissy-spin 8s ease-in-out infinite,
+    lissy-dashOffset 2s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes lissy-dashArray {
+  0% {
+    stroke-dasharray: 0 1 359 0;
+  }
+
+  50% {
+    stroke-dasharray: 0 359 1 0;
+  }
+
+  100% {
+    stroke-dasharray: 359 1 0 0;
+  }
+}
+
+@keyframes lissy-spinDashArray {
+  0% {
+    stroke-dasharray: 270 90;
+  }
+
+  50% {
+    stroke-dasharray: 0 360;
+  }
+
+  100% {
+    stroke-dasharray: 250 90;
+  }
+}
+
+@keyframes lissy-dashOffset {
+  0% {
+    stroke-dashoffset: 385;
+  }
+
+  100% {
+    stroke-dashoffset: 5;
+  }
+}
+
+@keyframes lissy-spin {
+  0% {
+    rotate: 0deg;
+  }
+
+  12.5%,
+  25% {
+    rotate: 270deg;
+  }
+
+  37.5%,
+  50% {
+    rotate: 540deg;
+  }
+
+  62.5%,
+  75% {
+    rotate: 810deg;
+  }
+
+  87.5%,
+  100% {
+    rotate: 1080deg;
+  }
+}
+
+/*
+ * From Uiverse.io by creator1116 - https://uiverse.io/creator1116/new-shrimp-67
+ * MIT License, Copyright (c) jeremyssocial (nr.bln), creator1116 (Dragon Fire)
+ */
+@keyframes df-blinkCursor {
+  50% {
+    border-right-color: transparent;
+  }
+}
+
+@keyframes df-typeAndDelete {
+  0%,
+  10% {
+    width: 0;
+  }
+  45%,
+  55% {
+    width: 10em;
+  }
+  90%,
+  100% {
+    width: 0;
+  }
+}
+
+.df-terminal-loader {
+  border: 0.1em solid #333;
+  background-color: #1a1a1a;
+  color: #0f0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 1em;
+  padding: 1.5em 1em;
+  width: 12em;
+  margin: 0 auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.df-terminal-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1.5em;
+  background-color: #333;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+  padding: 0 0.4em;
+  box-sizing: border-box;
+}
+
+.df-terminal-controls {
+  float: right;
+}
+
+.df-control {
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: 0.4em;
+  border-radius: 50%;
+  background-color: #777;
+}
+
+.df-control.df-close {
+  background-color: #e33;
+}
+
+.df-control.df-minimize {
+  background-color: #ee0;
+}
+
+.df-control.df-maximize {
+  background-color: #0b0;
+}
+
+.df-terminal-title {
+  float: left;
+  line-height: 1.5em;
+  color: #eee;
+}
+
+.df-terminal-text {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 0.2em solid green;
+  animation: df-typeAndDelete 4s steps(11) infinite,
+    df-blinkCursor 0.5s step-end infinite alternate;
+  margin-top: 1.5em;
+}
+
+

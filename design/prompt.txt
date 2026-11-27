@@ -1,0 +1,24 @@
+Build this multi-screen app with the following navigation flow.
+
+## Prototype Navigation Spec
+
+### Screens
+1. RelayForge Sign In & Authentication Experience — Initial Screen
+2. RelayForge Admin Control Center — Overview & Analytics
+3. RelayForge Desktop IDE Workspace
+
+### Navigation Flow
+- RelayForge Sign In & Authentication Experience:
+  - Element (xpath: `//div[@id='view-default']//form//button[@type='submit']`) → RelayForge Desktop IDE Workspace (push transition)
+  - Element (xpath: `//div[@id='view-success']//button[contains(.,'Launch Workspace Now')]`) → RelayForge Desktop IDE Workspace (push transition)
+  - Element (xpath: `//div[@id='view-github']//button[contains(.,'Authorize relayforge-org')]`) → RelayForge Desktop IDE Workspace (push transition)
+- RelayForge Desktop IDE Workspace:
+  - Element (xpath: `//aside[contains(@class,'fixed')]//nav//a[@data-path='ai-agent-panel']`) → RelayForge Admin Control Center — Overview & Analytics (none transition)
+  - Element (xpath: `//aside[contains(@class,'fixed')]//button[@title='Accounts']`) → RelayForge Sign In & Authentication Experience (push_back transition)
+  - Element (xpath: `//header//div[contains(@class,'relative') and .//img[@alt='Profile']]`) → RelayForge Sign In & Authentication Experience (push_back transition)
+- RelayForge Admin Control Center — Overview & Analytics:
+  - Element (xpath: `//aside//div[contains(@class,'h-14')]//div[contains(@class,'flex')][.//span[text()='RelayForge']]`) → RelayForge Desktop IDE Workspace (none transition)
+  - Element (xpath: `//header//div[contains(@class,'relative group')]//div[contains(@class,'cursor-pointer')][.//span[contains(text(),'Julian Vance')]]`) → RelayForge Sign In & Authentication Experience (push_back transition)
+  - Element (xpath: `//header//div[contains(@class,'relative group')]//a[contains(.,'Logout')]`) → RelayForge Sign In & Authentication Experience (push_back transition)
+
+Make sure the screen are connected as defined in the navigation flow.
